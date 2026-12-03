@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useMemory } from '../memory.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 
-export default function ExhibitCard({ exhibit }) {
+export default function ExhibitCard({ exhibit, style }) {
   const { fadeOf } = useMemory()
   const casino = useCasino()
   const fade = fadeOf(exhibit)
@@ -26,7 +26,7 @@ export default function ExhibitCard({ exhibit }) {
   return (
     <article
       className={`card ${exhibit.type}${tilt ? ' tilting' : ''}`}
-      style={{ '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
+      style={{ ...style, '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setTilt(null)}
     >

@@ -4,6 +4,7 @@ import rooms from '../data/rooms.json'
 import exhibits from '../data/exhibits.json'
 import ExhibitCard from '../components/ExhibitCard.jsx'
 import CroupierMascot from '../casino/components/CroupierMascot.jsx'
+import Collapsible from '../components/Collapsible.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { getObservationCount } from '../casino/bandit.js'
 import { playWheelTick } from '../casino/sounds.js'
@@ -189,8 +190,7 @@ export default function Roulette() {
         </p>
       </div>
 
-      <details className="why-panel">
-        <summary>🎙️ Pourquoi cette salle ?</summary>
+      <Collapsible className="why-panel" summary="🎙️ Pourquoi cette salle ?">
         <div className="why-content">
           <div className="why-mascot">
             <CroupierMascot />
@@ -217,7 +217,7 @@ export default function Roulette() {
             ))}
           </ul>
         </div>
-      </details>
+      </Collapsible>
 
       {tourRoom && (
         <div className="tour">

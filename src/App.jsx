@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { MemoryProvider } from './memory.jsx'
 import MemoryLoader from './components/MemoryLoader.jsx'
@@ -23,6 +23,7 @@ import ChipCounter from './casino/components/ChipCounter.jsx'
 import AvatarPicker from './casino/components/AvatarPicker.jsx'
 import JackpotOverlay from './casino/components/JackpotOverlay.jsx'
 import { playJackpot } from './casino/sounds.js'
+import Tooltip from './components/Tooltip.jsx'
 
 // EROOM défi: every page's real weight must be ≤2/3 of the one before it,
 // for ANY navigation order a visitor (or a judge) might take. Per-route
@@ -46,13 +47,35 @@ function usePref(key, initial) {
 }
 
 // Pulled out so it renders *inside* CasinoProvider (it needs useCasino()).
+const THEME_CYCLE = ['system', 'dark', 'light']
+const THEME_LABEL = { system: '🖥️ Système', dark: '🌙 Sombre', light: '☀️ Clair' }
+
 function AppShell() {
   const [contrast, setContrast] = usePref('contrast', false)
   const [bigText, setBigText] = usePref('bigText', false)
+  const [theme, setTheme] = usePref('theme', 'system')
   const [showJackpot, setShowJackpot] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const casino = useCasino()
+  const navRef = useRef(null)
+  const [indicator, setIndicator] = useState(null)
+
+  // Animated nav indicator: measure the active link's own box and slide a
+  // shared pill under it (transform + width only — GPU-cheap, and the
+  // global reduced-motion rule already strips the transition).
+  useLayoutEffect(() => {
+    const update = () => {
+      const active = navRef.current?.querySelector('a.active')
+      if (!active || !navRef.current) { setIndicator(null); return }
+      const navBox = navRef.current.getBoundingClientRect()
+      const linkBox = active.getBoundingClientRect()
+      setIndicator({ left: linkBox.left - navBox.left, width: linkBox.width })
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [location.pathname])
 
   const [arriving, setArriving] = useState(true)
   useEffect(() => {
@@ -80,25 +103,41 @@ function AppShell() {
     if (pick) navigate(`/oeuvre/${pick.id}`)
   }
 
+  const cycleTheme = () => {
+    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length]
+    setTheme(next)
+  }
+
   return (
     <div
       className={`app ${contrast ? 'high-contrast' : ''} ${bigText ? 'big-text' : ''} ${casino.tapisVert ? 'tapis-vert' : ''}`}
+      data-theme={theme === 'system' ? undefined : theme}
     >
       <Starfield active={!contrast} />
       <a href="#main" className="skip-link">Aller au contenu</a>
 
       <header className="site-header">
         <NavLink to="/" className="logo">Musée 2046</NavLink>
-        <nav aria-label="Navigation principale">
+        <nav aria-label="Navigation principale" ref={navRef}>
           <NavLink to="/salles">Salles</NavLink>
           <NavLink to="/frise">Frise</NavLink>
           <NavLink to="/roulette">🎡 Casino</NavLink>
+          {indicator && (
+            <span
+              className="nav-indicator"
+              aria-hidden="true"
+              style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
+            />
+          )}
         </nav>
         <div className="header-casino">
           <ChipCounter />
           <AvatarPicker />
         </div>
         <div className="a11y-tools">
+          <button onClick={cycleTheme} aria-label={`Thème : ${THEME_LABEL[theme]} — cliquer pour changer`}>
+            {THEME_LABEL[theme]}
+          </button>
           <button aria-pressed={contrast} onClick={() => setContrast(!contrast)}>
             Contraste élevé
           </button>
@@ -115,24 +154,31 @@ function AppShell() {
           >
             {casino.soundOn ? '🔊' : '🔇'} Sons
           </button>
-          <button onClick={goRandom}>🎲 Mise au hasard</button>
+          <Tooltip label="Ouvre une exposition choisie au hasard parmi toutes les salles">
+            <button onClick={goRandom}>🎲 Mise au hasard</button>
+          </Tooltip>
         </div>
       </header>
 
       <main id="main" tabIndex="-1">
         {arriving ? <MemoryLoader label="Le musée se matérialise…" /> : (
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/salles" element={<Rooms />} />
-            <Route path="/salle/:roomId" element={<Room />} />
-            <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
-            <Route path="/frise" element={<Timeline />} />
-            <Route path="/mentions-legales" element={<Legal />} />
-            <Route path="/salle-secrete" element={<Escape />} />
-            <Route path="/roulette" element={<Roulette />} />
-            <Route path="/croupier" element={<Croupier />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          // key={pathname} forces a fresh mount per route, which replays
+          // the .page-enter CSS animation — a route-change transition
+          // with no router-transition library.
+          <div key={location.pathname} className="page-enter">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/salles" element={<Rooms />} />
+              <Route path="/salle/:roomId" element={<Room />} />
+              <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
+              <Route path="/frise" element={<Timeline />} />
+              <Route path="/mentions-legales" element={<Legal />} />
+              <Route path="/salle-secrete" element={<Escape />} />
+              <Route path="/roulette" element={<Roulette />} />
+              <Route path="/croupier" element={<Croupier />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
         )}
       </main>
 
