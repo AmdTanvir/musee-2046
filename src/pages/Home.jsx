@@ -27,6 +27,7 @@ export default function Home() {
         <div className="actions">
           <Link className="btn" to="/salles">Entrer dans le musée</Link>
           <Link className="btn secondary" to="/frise">Voir la frise 2006–2046</Link>
+          <Link className="btn secondary" to="/memographe">🔬 Voir le Mémographe en direct</Link>
         </div>
         <TimeRoulette />
       </section>

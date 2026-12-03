@@ -683,3 +683,59 @@ main:focus, main:focus-visible { outline: none; }
   .page-enter { animation: none !important; }
   .modal { animation: none !important; }
 }
+
+/* ── Le Mémographe (Ctrl+Alt+Lab) ──────────────────────────────────── */
+.memographe-page .card { margin-top: 1.5rem; padding: 1.3rem 1.5rem; }
+.identity-list { display: grid; gap: .9rem; margin: .8rem 0; }
+.identity-list > div { display: grid; gap: .2rem; }
+.identity-list dt { font-weight: 700; color: var(--accent); }
+.identity-list dd { margin: 0; color: var(--muted); }
+.identity-list.telemetry { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); font-variant-numeric: tabular-nums; }
+.hardware-list { color: var(--muted); padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+
+.memographe-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; justify-content: center; margin: 1rem 0; }
+.memographe-gauge { width: min(100%, 260px); height: auto; }
+.gauge-band { fill: none; }
+.gauge-band-normal { stroke: var(--ok); }
+.gauge-band-vigilance { stroke: var(--accent); }
+.gauge-band-alerte { stroke: var(--danger); }
+.gauge-needle { stroke: var(--text); }
+.gauge-hub { fill: var(--text); }
+
+.memographe-value { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.memographe-number { font-size: 3em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.memographe-status { font-size: 1.1em; font-weight: 700; }
+
+.memographe-sparkline { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.sparkline-line { stroke: var(--future); stroke-width: 2; }
+.sparkline-threshold { stroke-dasharray: 4 4; stroke-width: 1; }
+.sparkline-threshold-vigilance { stroke: var(--accent); }
+.sparkline-threshold-alerte { stroke: var(--danger); }
+.memographe-caption { text-align: center; font-size: .85em; }
+
+.memographe-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+.memographe-alert-banner {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface)); border: 1px solid var(--danger);
+  border-radius: var(--radius-sm); padding: .7rem 1rem; font-weight: 700; text-align: center;
+}
+
+.memographe-journal { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; max-height: 220px; overflow-y: auto; }
+.memographe-journal li { display: flex; gap: .7rem; font-size: .9em; }
+.journal-time { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+
+/* A brief, single, non-repeating visual glitch (never a strobe) — an
+   RGB-split style text-shadow that settles within under a second, so it
+   stays well clear of any flash/seizure threshold. Static (no motion)
+   fallback under reduced motion, per the Bug dans la matrice brief. */
+@keyframes glitch-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0); }
+}
+.glitch-flash { animation: glitch-shift .5s var(--ease) 1; }
+.glitch-flash .memographe-live { box-shadow: 0 0 0 2px var(--danger), var(--shadow-md); }
+@media (prefers-reduced-motion: reduce) {
+  .glitch-flash { animation: none !important; }
+}

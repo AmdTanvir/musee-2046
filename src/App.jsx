@@ -14,6 +14,7 @@ import Legal from './pages/Legal.jsx'
 import Escape from './pages/Escape.jsx'
 import Roulette from './pages/Roulette.jsx'
 import Croupier from './pages/Croupier.jsx'
+import Memographe from './pages/Memographe.jsx'
 import NotFound from './pages/NotFound.jsx'
 import exhibits from './data/exhibits.json'
 import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
@@ -141,6 +142,7 @@ function AppShell() {
           <NavLink to="/salles">Salles</NavLink>
           <NavLink to="/frise">Frise</NavLink>
           <NavLink to="/roulette">🎡 Casino</NavLink>
+          <NavLink to="/memographe">🔬 Mémographe</NavLink>
           {indicator && (
             <span
               className="nav-indicator"
@@ -200,6 +202,7 @@ function AppShell() {
               <Route path="/salle-secrete" element={<Escape />} />
               <Route path="/roulette" element={<Roulette />} />
               <Route path="/croupier" element={<Croupier />} />
+              <Route path="/memographe" element={<Memographe />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
