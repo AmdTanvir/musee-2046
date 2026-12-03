@@ -58,6 +58,7 @@ function initialState() {
   const saved = loadState()
   return {
     chips: saved?.chips ?? STARTING_CHIPS,
+    streak: saved?.streak ?? 0, // consecutive croupier-round wins — context for the optional LLM line
     openedExhibits: saved?.openedExhibits ?? [],
     audioGuideEarned: saved?.audioGuideEarned ?? [],
     likedExhibits: saved?.likedExhibits ?? [],
@@ -158,20 +159,22 @@ export function CasinoProvider({ children }) {
 
     let gifted = false
     let giftLine = null
+    let nextStreak = 0
 
     setState((s) => {
       let nextChips = s.chips + delta
       let nextCroupier = updateCroupierState(s.croupier, roomId, type, playerWon)
+      nextStreak = playerWon ? s.streak + 1 : 0
       if (nextChips <= 0) {
         nextChips += GIFT_AMOUNT
         gifted = true
         giftLine = getGiftLine(rng)
       }
-      return { ...s, chips: nextChips, croupier: nextCroupier }
+      return { ...s, chips: nextChips, croupier: nextCroupier, streak: nextStreak }
     })
 
     if (gifted) setLastGiftLine(giftLine)
-    return { playerWon, delta, outcomeKey, line, gifted, giftLine }
+    return { playerWon, delta, outcomeKey, line, gifted, giftLine, streak: nextStreak }
   }
 
   // ── Preferences (bonus references) ──────────────────────────────────
@@ -182,6 +185,7 @@ export function CasinoProvider({ children }) {
 
   const value = {
     chips: state.chips,
+    streak: state.streak,
     avatar: state.avatar,
     avatars: AVATARS,
     setAvatar,
