@@ -1,19 +1,38 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import exhibits from '../data/exhibits.json'
 import rooms from '../data/rooms.json'
 import { useMemory } from '../memory.jsx'
 import DigitalTwin from '../components/DigitalTwin.jsx'
+import { useCasino } from '../casino/CasinoContext.jsx'
+
+const DWELL_REWARD_MS = 15000
 
 export default function Exhibit() {
   const { exhibitId } = useParams()
   const { restore } = useMemory()
+  const casino = useCasino()
   const exhibit = exhibits.find((e) => e.id === exhibitId)
+  const [liked, setLiked] = useState(false)
 
-  // Opening an exhibit "remembers" it, so it stops fading.
+  // Opening an exhibit "remembers" it (free, unchanged), earns a chip the
+  // first time (CasinoContext caps that itself), and is itself one of
+  // the bandit's "real interest" signals for this room.
   useEffect(() => {
-    if (exhibit) restore(exhibit.id)
-  }, [exhibitId]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!exhibit) return
+    restore(exhibit.id)
+    casino.registerExhibitOpened(exhibit.id)
+    casino.recordRoomInterest(exhibit.room, 1)
+    setLiked(false)
+
+    // A second, stronger signal: still here 15s later means genuine
+    // interest, not a quick skip.
+    const dwellTimer = setTimeout(() => {
+      casino.recordRoomInterest(exhibit.room, 1)
+    }, DWELL_REWARD_MS)
+    return () => clearTimeout(dwellTimer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exhibitId])
 
   if (!exhibit) return <p>Œuvre introuvable. <Link to="/salles">Retour aux salles</Link></p>
 
@@ -25,6 +44,12 @@ export default function Exhibit() {
     const u = new SpeechSynthesisUtterance(`${exhibit.title}. ${exhibit.year}. ${exhibit.story}`)
     u.lang = 'fr-FR'
     window.speechSynthesis.speak(u)
+    casino.registerAudioGuideListened(exhibit.id)
+    casino.recordRoomInterest(exhibit.room, 1)
+  }
+
+  const like = () => {
+    if (casino.likeExhibit(exhibit.id, exhibit.room)) setLiked(true)
   }
 
   return (
@@ -37,9 +62,14 @@ export default function Exhibit() {
       <p className="lead">{exhibit.summary}</p>
       <p>{exhibit.story}</p>
       {exhibit.interactive === 'digital-twin' && <DigitalTwin />}
-      {'speechSynthesis' in window && (
-        <button className="btn secondary" onClick={speak}>🔊 Écouter l'audioguide</button>
-      )}
+      <div className="exhibit-actions">
+        {'speechSynthesis' in window && (
+          <button className="btn secondary" onClick={speak}>🔊 Écouter l'audioguide</button>
+        )}
+        <button className="btn secondary" onClick={like} disabled={liked} aria-pressed={liked}>
+          {liked ? '❤️ Aimé' : '🤍 J\'ai aimé'}
+        </button>
+      </div>
     </article>
   )
 }

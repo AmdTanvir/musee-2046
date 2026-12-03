@@ -2,14 +2,17 @@ import { Link, useParams } from 'react-router-dom'
 import rooms from '../data/rooms.json'
 import exhibits from '../data/exhibits.json'
 import ExhibitCard from '../components/ExhibitCard.jsx'
+import { useCasino } from '../casino/CasinoContext.jsx'
+import { visibleExhibits } from '../casino/secretExhibits.js'
 
 export default function Room() {
   const { roomId } = useParams()
+  const { konamiUnlocked } = useCasino()
   const room = rooms.find((r) => r.id === roomId)
 
   if (!room) return <p>Salle introuvable. <Link to="/salles">Retour aux salles</Link></p>
 
-  const items = exhibits
+  const items = visibleExhibits(exhibits, konamiUnlocked)
     .filter((e) => e.room === room.id)
     .sort((a, b) => a.year - b.year)
 
