@@ -24,6 +24,9 @@ import AvatarPicker from './casino/components/AvatarPicker.jsx'
 import JackpotOverlay from './casino/components/JackpotOverlay.jsx'
 import { playJackpot } from './casino/sounds.js'
 import Tooltip from './components/Tooltip.jsx'
+import CommandPalette from './components/CommandPalette.jsx'
+import ShortcutsHelp from './components/ShortcutsHelp.jsx'
+import { useGlobalShortcuts } from './hooks/useGlobalShortcuts.js'
 
 // EROOM défi: every page's real weight must be ≤2/3 of the one before it,
 // for ANY navigation order a visitor (or a judge) might take. Per-route
@@ -55,6 +58,8 @@ function AppShell() {
   const [bigText, setBigText] = usePref('bigText', false)
   const [theme, setTheme] = usePref('theme', 'system')
   const [showJackpot, setShowJackpot] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const casino = useCasino()
@@ -103,6 +108,15 @@ function AppShell() {
     if (pick) navigate(`/oeuvre/${pick.id}`)
   }
 
+  useGlobalShortcuts({
+    openPalette: () => setPaletteOpen(true),
+    goSalles: () => navigate('/salles'),
+    goFrise: () => navigate('/frise'),
+    goCasino: () => navigate('/roulette'),
+    random: goRandom,
+    openHelp: () => setHelpOpen(true),
+  })
+
   const cycleTheme = () => {
     const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length]
     setTheme(next)
@@ -130,6 +144,11 @@ function AppShell() {
             />
           )}
         </nav>
+        <Tooltip label="Rechercher (Ctrl/Cmd + K)">
+          <button className="btn secondary palette-trigger" onClick={() => setPaletteOpen(true)}>
+            🔎 Rechercher <kbd>Ctrl K</kbd>
+          </button>
+        </Tooltip>
         <div className="header-casino">
           <ChipCounter />
           <AvatarPicker />
@@ -193,6 +212,15 @@ function AppShell() {
       <MuseumGuide />
 
       {showJackpot && <JackpotOverlay onClose={() => setShowJackpot(false)} />}
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        casino={casino}
+        theme={THEME_LABEL[theme]}
+        onToggleTheme={cycleTheme}
+      />
+      <ShortcutsHelp open={helpOpen} onClose={() => setHelpOpen(false)} />
     </div>
   )
 }
