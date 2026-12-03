@@ -1,0 +1,112 @@
+[
+  {
+    "id": "smartphone-2007",
+    "title": "Le smartphone tactile",
+    "year": 2007,
+    "room": "communication",
+    "type": "real",
+    "icon": "📱",
+    "summary": "Un ordinateur dans la poche, piloté au doigt.",
+    "story": "En 2007, les téléphones à écran tactile multipoint se démocratisent. En quelques années, des milliards de personnes accèdent à Internet, aux cartes et au savoir depuis leur poche."
+  },
+  {
+    "id": "crispr-2012",
+    "title": "L'édition génétique CRISPR",
+    "year": 2012,
+    "room": "sante",
+    "type": "real",
+    "icon": "🧬",
+    "summary": "Des « ciseaux moléculaires » pour corriger l'ADN.",
+    "story": "En étudiant comment des bactéries se défendent contre les virus, des chercheuses ont découvert un outil capable de modifier l'ADN avec précision. Une découverte née de la curiosité pure."
+  },
+  {
+    "id": "accord-paris-2015",
+    "title": "L'Accord de Paris",
+    "year": 2015,
+    "room": "climat",
+    "type": "real",
+    "icon": "🌍",
+    "summary": "Presque tous les pays s'accordent sur un objectif climatique commun.",
+    "story": "Lors de la COP21, les pays du monde entier s'engagent à limiter le réchauffement climatique. Une première étape d'une coopération mondiale."
+  },
+  {
+    "id": "arnm-2020",
+    "title": "Les vaccins à ARN messager",
+    "year": 2020,
+    "room": "sante",
+    "type": "real",
+    "icon": "💉",
+    "summary": "Des vaccins conçus en quelques jours, après des décennies de recherche.",
+    "story": "Longtemps ignorée, la recherche sur l'ARN messager permet en 2020 de développer des vaccins en un temps record face à une pandémie mondiale."
+  },
+  {
+    "id": "jwst-2021",
+    "title": "Le télescope spatial James Webb",
+    "year": 2021,
+    "room": "espace",
+    "type": "real",
+    "icon": "🔭",
+    "summary": "Voir les premières galaxies de l'univers.",
+    "story": "Lancé fin 2021, ce télescope observe l'univers en infrarouge et nous montre des galaxies nées peu après le Big Bang."
+  },
+  {
+    "id": "fusion-2022",
+    "title": "Le premier gain net en fusion",
+    "year": 2022,
+    "room": "energie",
+    "type": "real",
+    "icon": "☀️",
+    "summary": "Une réaction de fusion produit plus d'énergie qu'elle n'en reçoit.",
+    "story": "En 2022, des chercheurs obtiennent pour la première fois un gain net d'énergie dans une expérience de fusion par laser. L'énergie des étoiles devient un objectif réaliste."
+  },
+  {
+    "id": "plastique-2031",
+    "title": "Le recyclage enzymatique total",
+    "year": 2031,
+    "room": "climat",
+    "type": "future",
+    "icon": "♻️",
+    "summary": "Des enzymes qui transforment tout plastique en matière neuve.",
+    "story": "Souvenir du futur : en 2031, des usines utilisant des enzymes recyclent tous les plastiques à l'infini. Les océans commencent enfin à se vider de leurs déchets."
+  },
+  {
+    "id": "batterie-2036",
+    "title": "La batterie au sodium universelle",
+    "year": 2036,
+    "room": "energie",
+    "type": "future",
+    "icon": "🔋",
+    "summary": "Stocker l'énergie avec du sel, partout et pour tous.",
+    "story": "Souvenir du futur : des batteries fabriquées à partir de sodium, abondant et bon marché, permettent à chaque village de stocker son énergie solaire."
+  },
+  {
+    "id": "traducteur-2039",
+    "title": "Le traducteur universel hors ligne",
+    "year": 2039,
+    "room": "communication",
+    "type": "future",
+    "icon": "🗣️",
+    "summary": "Comprendre toutes les langues, même sans Internet.",
+    "story": "Souvenir du futur : un petit appareil sobre en énergie traduit en temps réel plus de 2 000 langues, y compris les langues rares, sans connexion."
+  },
+  {
+    "id": "base-lunaire-2044",
+    "title": "La première base lunaire permanente",
+    "year": 2044,
+    "room": "espace",
+    "type": "future",
+    "icon": "🌕",
+    "summary": "Une équipe internationale vit sur la Lune toute l'année.",
+    "story": "Souvenir du futur : construite avec la régolithe lunaire et imprimée en 3D, la base accueille des scientifiques de tous les continents."
+  },
+  {
+    "id": "semaine-2041",
+    "title": "La semaine des communs",
+    "year": 2041,
+    "room": "societe",
+    "type": "future",
+    "icon": "🤝",
+    "summary": "Chaque citoyen consacre du temps aux projets de son quartier.",
+    "story": "Souvenir du futur : de nombreux pays adoptent une semaine par an dédiée aux biens communs : réparation, jardins partagés, aide aux voisins."
+  }
+]

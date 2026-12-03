@@ -1,0 +1,30 @@
+import { useState } from 'react'
+import exhibits from '../data/exhibits.json'
+import ExhibitCard from '../components/ExhibitCard.jsx'
+
+export default function Timeline() {
+  const [year, setYear] = useState(2046)
+  const items = exhibits.filter((e) => e.year <= year).sort((a, b) => a.year - b.year)
+
+  return (
+    <section>
+      <h1>La frise du temps</h1>
+      <label htmlFor="year" className="lead">
+        Voyager jusqu'en <strong>{year}</strong>
+      </label>
+      <input
+        id="year"
+        type="range"
+        min="2006"
+        max="2046"
+        value={year}
+        onChange={(e) => setYear(Number(e.target.value))}
+        className="slider"
+      />
+      <p className="muted" aria-live="polite">{items.length} œuvre(s) jusqu'en {year}</p>
+      <div className="grid">
+        {items.map((e) => <ExhibitCard key={e.id} exhibit={e} />)}
+      </div>
+    </section>
+  )
+}

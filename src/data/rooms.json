@@ -1,0 +1,8 @@
+[
+  { "id": "sante", "name": "Santé & Vivant", "icon": "🧬", "intro": "Soigner, comprendre et prolonger la vie." },
+  { "id": "energie", "name": "Énergie", "icon": "⚡", "intro": "Produire et stocker une énergie propre pour tous." },
+  { "id": "climat", "name": "Climat & Planète", "icon": "🌍", "intro": "Réparer la Terre et vivre avec elle." },
+  { "id": "espace", "name": "Espace", "icon": "🚀", "intro": "Explorer l'univers et apprendre sur nous-mêmes." },
+  { "id": "communication", "name": "Communication & Savoir", "icon": "📡", "intro": "Relier les humains et partager la connaissance." },
+  { "id": "societe", "name": "Société", "icon": "🤝", "intro": "Vivre ensemble, mieux et plus justement." }
+]
