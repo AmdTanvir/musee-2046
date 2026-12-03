@@ -54,6 +54,30 @@ function saveState(state) {
   }
 }
 
+// A visitor's localStorage can be running against an older deploy than
+// the one serving them right now (this app has redeployed many times
+// over the course of the project) — if rooms.json ever changes shape,
+// a persisted bandit/croupier whose room-keyed dictionaries no longer
+// match today's room ids would otherwise feed the wheel a room id that
+// matches no sector, crashing the spin (confirmed: TypeError reading
+// 'sweep' off an undefined sector in Roulette.jsx). Rather than trust
+// stale data, fall back to a fresh state whenever the ids don't line up
+// exactly — indistinguishable from a new visitor, never a crash.
+function sameIds(a, b) {
+  if (!Array.isArray(a) || a.length !== b.length) return false
+  const sortedA = [...a].sort()
+  const sortedB = [...b].sort()
+  return sortedA.every((id, i) => id === sortedB[i])
+}
+
+function validBandit(bandit) {
+  return bandit && sameIds(bandit.armIds, ROOM_IDS)
+}
+
+function validCroupier(croupier) {
+  return croupier && sameIds(Object.keys(croupier.roomSkill ?? {}), ROOM_IDS)
+}
+
 function initialState() {
   const saved = loadState()
   return {
@@ -66,8 +90,8 @@ function initialState() {
     soundOn: saved?.soundOn ?? false,
     tapisVert: saved?.tapisVert ?? false,
     konamiUnlocked: saved?.konamiUnlocked ?? false,
-    bandit: saved?.bandit ?? createBanditState(ROOM_IDS),
-    croupier: saved?.croupier ?? createCroupierState(ROOM_IDS),
+    bandit: validBandit(saved?.bandit) ? saved.bandit : createBanditState(ROOM_IDS),
+    croupier: validCroupier(saved?.croupier) ? saved.croupier : createCroupierState(ROOM_IDS),
   }
 }
 

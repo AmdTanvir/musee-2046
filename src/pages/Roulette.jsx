@@ -88,7 +88,11 @@ export default function Roulette() {
     setWheelSnapshot(snapshot)
 
     const chosenId = casino.spinWheel()
-    const chosen = freshSectors.find((s) => s.room.id === chosenId)
+    // Falls back to the first sector rather than crashing if the bandit
+    // ever names a room id that isn't one of today's sectors (CasinoContext
+    // now guards against stale/mismatched persisted state, but this is
+    // cheap insurance against any future or unforeseen mismatch too).
+    const chosen = freshSectors.find((s) => s.room.id === chosenId) ?? freshSectors[0]
     // Land somewhere inside the sector (not always dead-centre) so it
     // feels like a real wheel, but keep clear of the borders.
     const jitter = (Math.random() - 0.5) * chosen.sweep * 0.6
@@ -111,7 +115,11 @@ export default function Roulette() {
     endTimer.current = setTimeout(() => {
       clearTimeout(tickTimer.current)
       setSpinning(false)
-      setTourRoomId(chosenId)
+      // chosen.room.id, not chosenId: if the fallback above ever kicked
+      // in, the wheel visually lands on `chosen`'s sector, so the
+      // announced room and guided tour must match that, not the
+      // (possibly invalid) id the bandit originally returned.
+      setTourRoomId(chosen.room.id)
     }, reduced ? 150 : SPIN_DURATION_MS)
   }
 
