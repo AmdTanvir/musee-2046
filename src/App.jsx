@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { MemoryProvider } from './memory.jsx'
 import MemoryLoader from './components/MemoryLoader.jsx'
+import Starfield from './components/Starfield.jsx'
 import EcoBadge from './components/EcoBadge.jsx'
 import MuseumGuide from './components/MuseumGuide.jsx'
 import Home from './pages/Home.jsx'
@@ -83,6 +84,7 @@ function AppShell() {
     <div
       className={`app ${contrast ? 'high-contrast' : ''} ${bigText ? 'big-text' : ''} ${casino.tapisVert ? 'tapis-vert' : ''}`}
     >
+      <Starfield active={!contrast} />
       <a href="#main" className="skip-link">Aller au contenu</a>
 
       <header className="site-header">

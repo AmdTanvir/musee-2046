@@ -17,7 +17,11 @@
 body { margin: 0; }
 
 .app {
-  min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem;
+  /* z-index: 0 (not just position: relative) is required so .app
+     actually establishes its own stacking context — otherwise the
+     starfield canvas's z-index: -1 escapes to the document root and
+     paints behind .app's own background instead of in front of it. */
+  position: relative; z-index: 0; min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem;
   /* Futuristic backdrop: a teamLab-style immersive digital-art photo
      (Unsplash, note-thanun — free licence, commercial use OK) with a
      dark scrim + the same holographic grid on top. The photo is bright
@@ -272,6 +276,12 @@ main:focus, main:focus-visible { outline: none; }
   --future: #ffe08a;
 }
 .app.tapis-vert .btn, .app.tapis-vert .a11y-tools button[aria-pressed="true"] { color: #0b2e1a; }
+
+/* ── Starfield: a quiet site-wide deep-space backdrop ─────────────────
+   Sits behind every route's content (negative z-index inside .app's
+   own stacking context — above .app's background, below the header/
+   nav/main/footer) at very low opacity so legibility is never at risk. */
+.starfield-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
 /* ── Memory Core: a decorative rotating "holographic artifact" ───────
    A proper CSS 3D cube (perspective + preserve-3d + translateZ, each
