@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import exhibits from '../data/exhibits.json'
 
@@ -10,6 +10,10 @@ export default function TimeRoulette() {
   const [spinning, setSpinning] = useState(false)
   const [preview, setPreview] = useState(null)
   const timeoutRef = useRef(null)
+
+  // Stop the spin if the visitor leaves the page mid-spin; otherwise the
+  // pending timeout would still navigate them away a moment later.
+  useEffect(() => () => clearTimeout(timeoutRef.current), [])
 
   const spin = () => {
     if (spinning) return
@@ -28,7 +32,7 @@ export default function TimeRoulette() {
         timeoutRef.current = setTimeout(runStep, delay)
       } else {
         setSpinning(false)
-        setTimeout(() => navigate(`/oeuvre/${pick.id}`), 500)
+        timeoutRef.current = setTimeout(() => navigate(`/oeuvre/${pick.id}`), 500)
       }
     }
     runStep()

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMemory } from '../memory.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
@@ -10,10 +11,24 @@ export default function ExhibitCard({ exhibit }) {
   // so checking fade alone correctly stops showing this once restored.
   const isFading = exhibit.type === 'future' && fade > 0.5
 
+  // 3D tilt: the card leans towards the mouse (max 8°). Mouse only, so
+  // touch scrolling and keyboard users are unaffected; disabled in CSS
+  // under prefers-reduced-motion.
+  const [tilt, setTilt] = useState(null)
+  const onPointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - rect.left) / rect.width - 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ rx: `${(-y * 16).toFixed(1)}deg`, ry: `${(x * 16).toFixed(1)}deg` })
+  }
+
   return (
     <article
-      className={`card ${exhibit.type}`}
-      style={{ '--fade': fade }}
+      className={`card ${exhibit.type}${tilt ? ' tilting' : ''}`}
+      style={{ '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={() => setTilt(null)}
     >
       <span className="card-icon" aria-hidden="true">{exhibit.icon}</span>
       <p className="card-year">

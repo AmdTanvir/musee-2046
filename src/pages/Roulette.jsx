@@ -8,9 +8,10 @@ import { useCasino } from '../casino/CasinoContext.jsx'
 import { getObservationCount } from '../casino/bandit.js'
 import { playWheelTick } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
+import { landingRotation } from '../casino/wheel.js'
 
 const SECTOR_COLORS = ['#ffd23f', '#7fd8ff', '#ff6b6b', '#8ad1a1', '#c99bff', '#ffb37f']
-const SPIN_DURATION_MS = 2600
+const SPIN_DURATION_MS = 4200 // keep in sync with .wheel-svg transition in index.css
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -35,10 +36,14 @@ function buildSectors(weights) {
     const [x1, y1] = toXY(start)
     const [x2, y2] = toXY(end)
     const largeArc = sweep > 180 ? 1 : 0
+    // Icon sits on the sector's middle line, 2/3 of the way to the rim.
+    const midRad = ((mid - 90) * Math.PI) / 180
     return {
       room,
       path: `M 50 50 L ${x1} ${y1} A 48 48 0 ${largeArc} 1 ${x2} ${y2} Z`,
       mid,
+      sweep,
+      label: { x: 50 + 33 * Math.cos(midRad), y: 50 + 33 * Math.sin(midRad) },
       color: SECTOR_COLORS[i % SECTOR_COLORS.length],
     }
   })
@@ -52,11 +57,22 @@ export default function Roulette() {
   const [tourRoomId, setTourRoomId] = useState(null)
   const [skipped, setSkipped] = useState(() => new Set())
   const tickTimer = useRef(null)
+  const endTimer = useRef(null)
 
+  // Live bandit estimates (shown in the "Pourquoi ?" panel).
   const weights = wheelWeights()
-  const sectors = buildSectors(weights)
+  // The wheel's drawing is a *snapshot* of those weights, refreshed only
+  // when a new spin starts. Bug this fixes: sectors used to be rebuilt on
+  // every render, so as soon as the visitor opened or skipped an exhibit
+  // the bandit updated, every sector resized under the already-rotated
+  // wheel, and the pointer no longer matched the announced room.
+  const [wheelSnapshot, setWheelSnapshot] = useState(() => weights)
+  const sectors = buildSectors(wheelSnapshot)
 
-  useEffect(() => () => clearInterval(tickTimer.current), [])
+  useEffect(() => () => {
+    clearTimeout(tickTimer.current)
+    clearTimeout(endTimer.current)
+  }, [])
 
   const spin = () => {
     if (spinning) return
@@ -64,40 +80,38 @@ export default function Roulette() {
     setTourRoomId(null)
     setSkipped(new Set())
 
+    // Take a fresh snapshot of what the bandit has learned so far, and
+    // build the sectors from *that same* snapshot we are about to aim at.
+    const snapshot = wheelWeights()
+    const freshSectors = buildSectors(snapshot)
+    setWheelSnapshot(snapshot)
+
     const chosenId = casino.spinWheel()
-    const chosenSector = sectors.find((s) => s.room.id === chosenId)
+    const chosen = freshSectors.find((s) => s.room.id === chosenId)
+    // Land somewhere inside the sector (not always dead-centre) so it
+    // feels like a real wheel, but keep clear of the borders.
+    const jitter = (Math.random() - 0.5) * chosen.sweep * 0.6
     const reduced = prefersReducedMotion()
+    const turns = reduced ? 0 : 4 + Math.floor(Math.random() * 2)
 
-    if (reduced) {
-      // No animation to run — reveal almost immediately rather than
-      // forcing a wait with nothing moving on screen.
-      setRotation((r) => r + (360 - chosenSector.mid))
-      setTimeout(() => {
-        setSpinning(false)
-        setTourRoomId(chosenId)
-      }, 150)
-      return
-    }
+    setRotation((r) => landingRotation(r, chosen.mid + jitter, turns))
 
-    const fullSpins = 3 + Math.floor(Math.random() * 2)
-    // The pointer is fixed at the top (12 o'clock); rotate the wheel so
-    // the chosen sector's midpoint ends up there.
-    setRotation((r) => r + fullSpins * 360 + (360 - chosenSector.mid))
-
-    if (soundOn) {
+    if (!reduced && soundOn) {
+      // Ticks slow down like the wheel does.
       let ticks = 0
-      tickTimer.current = setInterval(() => {
+      const tick = () => {
         playWheelTick()
         ticks += 1
-        if (ticks > 18) clearInterval(tickTimer.current)
-      }, 140)
+        if (ticks < 22) tickTimer.current = setTimeout(tick, 60 + ticks * ticks * 0.9)
+      }
+      tick()
     }
 
-    setTimeout(() => {
-      clearInterval(tickTimer.current)
+    endTimer.current = setTimeout(() => {
+      clearTimeout(tickTimer.current)
       setSpinning(false)
       setTourRoomId(chosenId)
-    }, SPIN_DURATION_MS)
+    }, reduced ? 150 : SPIN_DURATION_MS)
   }
 
   const tourRoom = tourRoomId ? rooms.find((r) => r.id === tourRoomId) : null
@@ -123,20 +137,45 @@ export default function Roulette() {
       </p>
 
       <div className="wheel-area">
-        <div className="wheel-wrap">
-          <svg
-            className="wheel-svg"
-            viewBox="0 0 100 100"
-            style={{ transform: `rotate(${rotation}deg)` }}
-            aria-hidden="true"
-            focusable="false"
-          >
-            {sectors.map((s) => (
-              <path key={s.room.id} d={s.path} fill={s.color} stroke="var(--surface)" strokeWidth="0.6" />
-            ))}
-            <circle cx="50" cy="50" r="10" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
-          </svg>
-          <div className="wheel-pointer" aria-hidden="true">▼</div>
+        <div className={`wheel-scene ${spinning ? 'is-spinning' : ''}`}>
+          <div className="wheel-pointer" aria-hidden="true" />
+          <div className="wheel-tilt">
+            <div className="wheel-rim" aria-hidden="true" />
+            <svg
+              className="wheel-svg"
+              viewBox="0 0 100 100"
+              style={{ transform: `rotate(${rotation}deg)` }}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <radialGradient id="wheel-shine" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#fff" stopOpacity=".35" />
+                  <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              {sectors.map((s) => (
+                <path key={s.room.id} d={s.path} fill={s.color} stroke="#0a0e20" strokeWidth="0.6" />
+              ))}
+              {sectors.map((s) => s.sweep >= 18 && (
+                <text
+                  key={`${s.room.id}-label`}
+                  x={s.label.x}
+                  y={s.label.y}
+                  fontSize="8"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  transform={`rotate(${s.mid} ${s.label.x} ${s.label.y})`}
+                >
+                  {s.room.icon}
+                </text>
+              ))}
+              <circle cx="50" cy="50" r="48" fill="url(#wheel-shine)" />
+              <circle cx="50" cy="50" r="11" fill="#0a0e20" stroke="var(--accent)" strokeWidth="1.8" />
+              <circle cx="50" cy="50" r="4" fill="var(--accent)" />
+            </svg>
+          </div>
+          <div className="wheel-shadow" aria-hidden="true" />
         </div>
 
         <button className="btn" onClick={spin} disabled={spinning}>

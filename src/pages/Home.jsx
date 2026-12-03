@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import TimeRoulette from '../components/TimeRoulette.jsx'
 import MemoryCore from '../components/MemoryCore.jsx'
+import Galaxy3D from '../components/Galaxy3D.jsx'
 
 export default function Home() {
   return (
     <section className="hero">
+      <Galaxy3D />
       <p className="eyebrow">De retour de l'an 2046</p>
       <h1>Le Musée des Réussites de l'Humanité</h1>
       <MemoryCore />

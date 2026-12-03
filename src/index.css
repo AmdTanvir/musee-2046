@@ -74,7 +74,16 @@ a { color: var(--accent); }
 
 main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; outline: none; }
 
-.hero { text-align: center; padding: 4rem 0; }
+.hero {
+  text-align: center; padding: 4rem 0;
+  /* .hero needs its own stacking context (isolation: isolate, same fix
+     as .app below) so the galaxy canvas's z-index: 0 stays scoped to
+     this section instead of competing with page-level stacking. */
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius);
+}
+.hero > :not(.galaxy) { position: relative; z-index: 1; }
+.galaxy { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.app.high-contrast .galaxy { display: none; }
 .hero h1 { font-size: clamp(2em, 5vw, 3.2em); line-height: 1.15; margin: .3em 0; }
 .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .1em; font-size: .85em; font-weight: 700; }
 .lead { font-size: 1.15em; color: var(--muted); max-width: 65ch; }
@@ -90,8 +99,16 @@ main:focus, main:focus-visible { outline: none; }
 }
 .card {
   background: var(--surface); border-radius: var(--radius); padding: 1.3rem;
-  border: 1px solid transparent; transition: filter .8s, opacity .8s;
+  border: 1px solid transparent;
+  /* 3D tilt on mouse hover (CSS vars set by ExhibitCard); mouse-only and
+     neutralised under prefers-reduced-motion (see that query below). */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: filter .8s, opacity .8s, transform .25s ease-out, box-shadow .25s;
+  will-change: transform;
 }
+.card.tilting { box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 210, 63, .25); }
+.card.tilting .card-icon { display: inline-block; transform: translateZ(30px); }
 .card h2, .card h3 { margin: .3em 0; font-size: 1.15em; }
 .card-icon { font-size: 2em; }
 .card-year { margin: 0; font-weight: 700; color: var(--accent); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
@@ -203,9 +220,50 @@ main:focus, main:focus-visible { outline: none; }
 
 /* Wheel */
 .wheel-area { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 2rem 0; }
-.wheel-wrap { position: relative; width: min(70vw, 280px); }
-.wheel-svg { width: 100%; height: auto; display: block; transition: transform 2.6s cubic-bezier(.2, .8, .2, 1); }
-.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 1.4em; color: var(--accent); }
+/* 3D casino wheel: the wheel lies tilted on the table (rotateX), has a
+   gold rim with real thickness (translateZ layers) and a floor shadow.
+   Only transform/opacity are animated, so the GPU does the work. */
+.wheel-scene {
+  position: relative; width: min(78vw, 320px); aspect-ratio: 1;
+  perspective: 900px; margin-top: 1.5rem;
+}
+.wheel-tilt {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(32deg);
+  transition: transform .6s ease;
+}
+.wheel-scene.is-spinning .wheel-tilt { transform: rotateX(38deg) scale(1.03); }
+.wheel-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  border-radius: 50%; transform: translateZ(14px);
+  transition: transform 4.2s cubic-bezier(.12, .7, .12, 1);
+}
+.wheel-rim {
+  position: absolute; inset: -4%; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, #ffd23f 0 4deg, #b8860b 4deg 8deg);
+  box-shadow:
+    0 0 0 3px #6b4e00,
+    0 2px 0 #8a6500, 0 4px 0 #7a5800, 0 6px 0 #6b4e00,
+    0 8px 0 #5c4300, 0 10px 0 #4d3800, 0 12px 0 #3e2d00,
+    0 0 40px rgba(255, 210, 63, .45);
+  transform: translateZ(0);
+}
+.wheel-shadow {
+  position: absolute; left: 8%; right: 8%; bottom: -14%; height: 22%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%);
+  pointer-events: none;
+}
+.wheel-pointer {
+  position: absolute; z-index: 2; left: 50%; top: -6%;
+  width: 0; height: 0; transform: translateX(-50%);
+  border-left: 14px solid transparent; border-right: 14px solid transparent;
+  border-top: 26px solid var(--accent);
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.6));
+  transform-origin: 50% 0;
+}
+.wheel-scene.is-spinning .wheel-pointer { animation: pointer-tick .12s ease-in-out infinite alternate; }
+@keyframes pointer-tick { from { transform: translateX(-50%) rotate(-8deg); } to { transform: translateX(-50%) rotate(6deg); } }
 .wheel-result { min-height: 1.4em; font-weight: 600; text-align: center; }
 
 /* Explainability panel */
@@ -372,4 +430,6 @@ main:focus, main:focus-visible { outline: none; }
   .ring-a { transform: rotateX(68deg) rotate(35deg); }
   .ring-b { transform: rotateX(-64deg) rotate(-20deg); }
   .core-glow { opacity: .75; }
+  .wheel-scene.is-spinning .wheel-pointer { animation: none; }
+  .card { transform: none !important; }
 }
