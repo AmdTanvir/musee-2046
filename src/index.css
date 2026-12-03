@@ -18,16 +18,17 @@ body { margin: 0; }
 
 .app {
   min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem;
-  /* Futuristic backdrop: a chosen image (a dark, glowing portal — fits
-     the "memories materialising out of light" premise) with a dark
-     scrim + the same holographic grid on top, both to keep body text
-     readable over it and to tie it back to the existing palette. */
+  /* Futuristic backdrop: a teamLab-style immersive digital-art photo
+     (Unsplash, note-thanun — free licence, commercial use OK) with a
+     dark scrim + the same holographic grid on top. The photo is bright
+     and colourful throughout, so the scrim is deliberately strong —
+     body text contrast comes first, the image sets the mood. */
   background:
     radial-gradient(ellipse 80% 45% at 50% -10%, rgba(127, 216, 255, .16), transparent 60%),
     radial-gradient(ellipse 55% 40% at 95% 110%, rgba(255, 210, 63, .10), transparent 60%),
     repeating-linear-gradient(0deg, rgba(127, 216, 255, .05) 0, rgba(127, 216, 255, .05) 1px, transparent 1px, transparent 48px),
     repeating-linear-gradient(90deg, rgba(127, 216, 255, .05) 0, rgba(127, 216, 255, .05) 1px, transparent 1px, transparent 48px),
-    linear-gradient(rgba(15, 21, 48, .72), rgba(15, 21, 48, .86)),
+    linear-gradient(rgba(10, 14, 32, .86), rgba(10, 14, 32, .93)),
     url('/future-portal.jpg') center / cover no-repeat,
     var(--bg);
   background-attachment: fixed;
