@@ -111,7 +111,10 @@ export default function Croupier() {
 
       <div className="croupier-card" aria-live="polite">
         <div className={`croupier-card-inner ${flipped ? 'flipped' : ''}`}>
-          <div className="croupier-card-front">
+          {/* backface-visibility only hides these VISUALLY — without
+              aria-hidden, a screen reader would read both sides
+              regardless of flip state. */}
+          <div className="croupier-card-front" aria-hidden={flipped}>
             <p className="muted">{room?.icon} {room?.name}</p>
             <h2>{card.exhibit.title}</h2>
             <p className="eyebrow">{card.exhibit.year}</p>
@@ -119,7 +122,7 @@ export default function Croupier() {
               « {card.announcedType === 'future' ? 'Ceci vient du futur.' : 'Ceci a vraiment existé.'} »
             </p>
           </div>
-          <div className="croupier-card-back">
+          <div className="croupier-card-back" aria-hidden={!flipped}>
             <p className="eyebrow">
               {card.exhibit.year} · {card.exhibit.type === 'future' ? 'Souvenir du futur' : 'Réalité'}
             </p>
