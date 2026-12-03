@@ -256,6 +256,33 @@ kbd {
 .palette-trigger { display: inline-flex; align-items: center; gap: .5rem; }
 .palette-trigger kbd { background: transparent; }
 
+/* ── Toasts ────────────────────────────────────────────────────────────
+   Stacked bottom-left (clear of the museum guide, bottom-right). Used
+   only for real events — never decorative. */
+.toast-stack {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 25; display: flex;
+  flex-direction: column-reverse; gap: .5rem; width: min(90vw, 340px); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: .6rem;
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--future);
+  border-radius: var(--radius-sm); padding: .6rem .7rem; box-shadow: var(--shadow-md);
+  animation: toast-in var(--dur) var(--ease) both;
+}
+.toast-success { border-left-color: var(--ok); }
+.toast-warning { border-left-color: var(--accent); }
+.toast-error { border-left-color: var(--danger); }
+.toast-message { flex: 1; font-size: var(--text-sm); }
+.toast-close {
+  background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1em;
+  line-height: 1; padding: .2rem;
+}
+.toast-close:hover { color: var(--text); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none !important; }
+}
+
 .hero {
   text-align: center; padding: 4rem 0;
   /* .hero needs its own stacking context (isolation: isolate, same fix
@@ -289,6 +316,7 @@ main:focus, main:focus-visible { outline: none; }
 @keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .page-enter { animation: page-enter var(--dur-slow) var(--ease) both; }
 .card {
+  position: relative;
   background: var(--surface); border-radius: var(--radius); padding: 1.3rem;
   border: 1px solid var(--border);
   /* One single transform pipeline so the mouse tilt (--rx/--ry, set by
@@ -304,6 +332,12 @@ main:focus, main:focus-visible { outline: none; }
 .card.tilting .card-icon { display: inline-block; transform: translateZ(30px); }
 .card h2, .card h3 { margin: .3em 0; font-size: 1.15em; }
 .card-icon { font-size: 2em; }
+.card-favourite {
+  position: absolute; top: .7rem; right: .7rem; background: none; border: 0;
+  font-size: 1.3em; cursor: pointer; line-height: 1; padding: .2rem;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.card-favourite:hover { transform: scale(1.15); }
 .card-year { margin: 0; font-weight: 700; color: var(--accent); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .card.future { border-color: var(--future); }
 .card.future .card-year { color: var(--future); }
@@ -313,6 +347,12 @@ main:focus, main:focus-visible { outline: none; }
 .card.future { filter: blur(calc(var(--fade) * 3px)) grayscale(var(--fade)); opacity: calc(1 - var(--fade) * .5); }
 .card.future:hover, .card.future:focus-within { filter: none; opacity: 1; }
 .fading-note { font-style: italic; color: var(--future); font-size: .9em; }
+
+.section-heading { margin-top: 2.5rem; }
+.empty-state {
+  color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius);
+  padding: 2rem; text-align: center;
+}
 
 .exhibit { max-width: 70ch; }
 .slider { width: 100%; accent-color: var(--accent); margin: 1rem 0; }

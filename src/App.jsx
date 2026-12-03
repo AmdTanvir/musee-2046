@@ -17,6 +17,8 @@ import Croupier from './pages/Croupier.jsx'
 import NotFound from './pages/NotFound.jsx'
 import exhibits from './data/exhibits.json'
 import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
+import { FavouritesProvider } from './favourites/FavouritesContext.jsx'
+import { ToastProvider, useToast } from './toast/ToastContext.jsx'
 import { visibleExhibits } from './casino/secretExhibits.js'
 import { useKonamiCode } from './casino/useKonamiCode.js'
 import ChipCounter from './casino/components/ChipCounter.jsx'
@@ -63,6 +65,7 @@ function AppShell() {
   const location = useLocation()
   const navigate = useNavigate()
   const casino = useCasino()
+  const toast = useToast()
   const navRef = useRef(null)
   const [indicator, setIndicator] = useState(null)
 
@@ -98,6 +101,7 @@ function AppShell() {
     casino.unlockKonami()
     setShowJackpot(true)
     if (casino.soundOn) playJackpot()
+    toast.success('🎰 JACKPOT 2046 ! Une exposition secrète est débloquée.')
   })
 
   // Casino bonus reference: "Mise au hasard" — jump to a random exhibit
@@ -229,7 +233,11 @@ export default function App() {
   return (
     <MemoryProvider>
       <CasinoProvider>
-        <AppShell />
+        <FavouritesProvider>
+          <ToastProvider>
+            <AppShell />
+          </ToastProvider>
+        </FavouritesProvider>
       </CasinoProvider>
     </MemoryProvider>
   )

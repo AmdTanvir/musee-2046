@@ -33,6 +33,12 @@ export default function Legal() {
         locales, écrites à l'avance.
       </p>
 
+      <p>
+        Vos favoris (♥) et votre historique de consultation récente suivent le même principe :
+        stockés uniquement dans le <code>localStorage</code> de votre appareil, jamais envoyés
+        à un serveur. Ils ne servent qu'à vous — personne d'autre ne peut les voir.
+      </p>
+
       <h2>Contact</h2>
       <p>[email de l'équipe]</p>
     </section>

@@ -5,6 +5,8 @@ import rooms from '../data/rooms.json'
 import { useMemory } from '../memory.jsx'
 import DigitalTwin from '../components/DigitalTwin.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
+import { useFavourites } from '../favourites/FavouritesContext.jsx'
+import { useToast } from '../toast/ToastContext.jsx'
 
 const DWELL_REWARD_MS = 15000
 
@@ -12,6 +14,8 @@ export default function Exhibit() {
   const { exhibitId } = useParams()
   const { restore } = useMemory()
   const casino = useCasino()
+  const favourites = useFavourites()
+  const toast = useToast()
   const exhibit = exhibits.find((e) => e.id === exhibitId)
   const [liked, setLiked] = useState(false)
 
@@ -21,7 +25,10 @@ export default function Exhibit() {
   useEffect(() => {
     if (!exhibit) return
     restore(exhibit.id)
-    casino.registerExhibitOpened(exhibit.id)
+    favourites.recordView(exhibit.id)
+    if (casino.registerExhibitOpened(exhibit.id)) {
+      toast.success('🪙 +1 jeton de mémoire — première visite')
+    }
     casino.recordRoomInterest(exhibit.room, 1)
     setLiked(false)
 
@@ -44,12 +51,22 @@ export default function Exhibit() {
     const u = new SpeechSynthesisUtterance(`${exhibit.title}. ${exhibit.year}. ${exhibit.story}`)
     u.lang = 'fr-FR'
     window.speechSynthesis.speak(u)
-    casino.registerAudioGuideListened(exhibit.id)
+    if (casino.registerAudioGuideListened(exhibit.id)) {
+      toast.success('🪙 +1 jeton de mémoire — audioguide')
+    }
     casino.recordRoomInterest(exhibit.room, 1)
   }
 
   const like = () => {
-    if (casino.likeExhibit(exhibit.id, exhibit.room)) setLiked(true)
+    if (casino.likeExhibit(exhibit.id, exhibit.room)) {
+      setLiked(true)
+      toast.success('🪙 +1 jeton de mémoire — merci !')
+    }
+  }
+
+  const toggleFavourite = () => {
+    const nowFavourite = favourites.toggleFavourite(exhibit.id)
+    toast.info(nowFavourite ? `♥ Ajouté aux favoris` : `Retiré des favoris`)
   }
 
   return (
@@ -68,6 +85,13 @@ export default function Exhibit() {
         )}
         <button className="btn secondary" onClick={like} disabled={liked} aria-pressed={liked}>
           {liked ? '❤️ Aimé' : '🤍 J\'ai aimé'}
+        </button>
+        <button
+          className="btn secondary"
+          onClick={toggleFavourite}
+          aria-pressed={favourites.isFavourite(exhibit.id)}
+        >
+          {favourites.isFavourite(exhibit.id) ? '♥ Dans mes favoris' : '🤍 Ajouter aux favoris'}
         </button>
       </div>
     </article>
