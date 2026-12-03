@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import exhibits from '../data/exhibits.json'
 import rooms from '../data/rooms.json'
 import { useMemory } from '../memory.jsx'
+import DigitalTwin from '../components/DigitalTwin.jsx'
 
 export default function Exhibit() {
   const { exhibitId } = useParams()
@@ -35,6 +36,7 @@ export default function Exhibit() {
       <h1><span aria-hidden="true">{exhibit.icon} </span>{exhibit.title}</h1>
       <p className="lead">{exhibit.summary}</p>
       <p>{exhibit.story}</p>
+      {exhibit.interactive === 'digital-twin' && <DigitalTwin />}
       {'speechSynthesis' in window && (
         <button className="btn secondary" onClick={speak}>🔊 Écouter l'audioguide</button>
       )}

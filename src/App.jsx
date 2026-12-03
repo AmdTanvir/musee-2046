@@ -1,12 +1,18 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { MemoryProvider } from './memory.jsx'
-import Home from './pages/Home.jsx'
-import Rooms from './pages/Rooms.jsx'
-import Room from './pages/Room.jsx'
-import Exhibit from './pages/Exhibit.jsx'
-import Timeline from './pages/Timeline.jsx'
-import Legal from './pages/Legal.jsx'
+import MemoryLoader from './components/MemoryLoader.jsx'
+import EcoBadge from './components/EcoBadge.jsx'
+
+// Lazy-loaded: each route ships as its own chunk, so navigating around the
+// museum after first load costs 0 extra bytes for pages you haven't
+// visited yet, and non-zero-but-small ones you have — see the EcoBadge.
+const Home = lazy(() => import('./pages/Home.jsx'))
+const Rooms = lazy(() => import('./pages/Rooms.jsx'))
+const Room = lazy(() => import('./pages/Room.jsx'))
+const Exhibit = lazy(() => import('./pages/Exhibit.jsx'))
+const Timeline = lazy(() => import('./pages/Timeline.jsx'))
+const Legal = lazy(() => import('./pages/Legal.jsx'))
 
 // Reads/writes a display preference safely (storage can fail in some browsers).
 function usePref(key, initial) {
@@ -52,19 +58,22 @@ export default function App() {
         </header>
 
         <main id="main" tabIndex="-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/salles" element={<Rooms />} />
-            <Route path="/salle/:roomId" element={<Room />} />
-            <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
-            <Route path="/frise" element={<Timeline />} />
-            <Route path="/mentions-legales" element={<Legal />} />
-            <Route path="*" element={<p>Page introuvable.</p>} />
-          </Routes>
+          <Suspense fallback={<MemoryLoader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/salles" element={<Rooms />} />
+              <Route path="/salle/:roomId" element={<Room />} />
+              <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
+              <Route path="/frise" element={<Timeline />} />
+              <Route path="/mentions-legales" element={<Legal />} />
+              <Route path="*" element={<p>Page introuvable.</p>} />
+            </Routes>
+          </Suspense>
         </main>
 
         <footer className="site-footer">
           <p>Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> · Aucun cookie de suivi</p>
+          <EcoBadge />
         </footer>
       </div>
     </MemoryProvider>

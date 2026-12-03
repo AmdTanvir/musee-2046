@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import TimeRoulette from '../components/TimeRoulette.jsx'
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         <Link className="btn" to="/salles">Entrer dans le musée</Link>
         <Link className="btn secondary" to="/frise">Voir la frise 2006–2046</Link>
       </div>
+      <TimeRoulette />
     </section>
   )
 }

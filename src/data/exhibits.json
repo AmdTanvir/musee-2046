@@ -42,7 +42,7 @@
   {
     "id": "jwst-2021",
     "title": "Le télescope spatial James Webb",
-    "year": 2021,
+    "year": 2022,
     "room": "espace",
     "type": "real",
     "icon": "🔭",
@@ -147,7 +147,7 @@
     "type": "real",
     "icon": "🤖",
     "summary": "Une intelligence artificielle bat le champion du monde de go.",
-    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en 2500 ans de pratique."
+    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en 5000 ans de pratique."
   },
   {
     "id": "trou-noir-2019",
@@ -157,7 +157,7 @@
     "type": "real",
     "icon": "🕳️",
     "summary": "La première image d'un trou noir est révélée au monde.",
-    "story": "En combinant huit radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
+    "story": "En combinant trois radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
   },
   {
     "id": "fusion-2035",
@@ -177,7 +177,8 @@
     "type": "future",
     "icon": "🐠",
     "summary": "Des coraux résistants à la chaleur redonnent vie aux océans.",
-    "story": "Souvenir du futur : des biologistes élèvent en laboratoire des souches de corail capables de supporter des eaux plus chaudes. Replantés à grande échelle, ils redonnent vie à des récifs que l'on croyait perdus."
+    "story": "Souvenir du futur : des biologistes élèvent en laboratoire des souches de corail capables de supporter des eaux plus chaudes. Replantés à grande échelle, ils redonnent vie à des récifs que l'on croyait perdus. Chaque récif restauré est désormais suivi par une bouée connectée, jumeau numérique du récif réel.",
+    "interactive": "digital-twin"
   },
   {
     "id": "bio-impression-organes-2033",
