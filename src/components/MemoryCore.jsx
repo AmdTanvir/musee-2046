@@ -1,47 +1,134 @@
-// A purely decorative "holographic artifact from 2046": a rotating
-// low-poly gem rendered with CSS 3D transforms (no canvas, no WebGL,
-// no new dependency — stays inside the project's eco-design budget)
-// plus a handful of ambient glowing motes. aria-hidden because it
-// carries no information a screen reader needs; the hero text next
-// to it already says everything.
-const SIDE_ANGLES = [0, 60, 120, 180, 240, 300]
+import { useEffect, useRef } from 'react'
 
-// Fixed, hand-placed positions/timings rather than Math.random() —
-// deterministic markup, no client-side computation needed.
-const PARTICLES = [
-  { x: '8%', y: '20%', dur: '6.5s', delay: '0s' },
-  { x: '85%', y: '12%', dur: '7.2s', delay: '.4s' },
-  { x: '92%', y: '55%', dur: '5.8s', delay: '1.1s' },
-  { x: '78%', y: '85%', dur: '6.9s', delay: '.2s' },
-  { x: '18%', y: '88%', dur: '7.6s', delay: '1.6s' },
-  { x: '4%', y: '58%', dur: '6.1s', delay: '.9s' },
-  { x: '50%', y: '4%', dur: '7.9s', delay: '1.3s' },
-  { x: '55%', y: '95%', dur: '6.3s', delay: '.6s' },
-  { x: '30%', y: '10%', dur: '7.1s', delay: '1.8s' },
-  { x: '70%', y: '30%', dur: '5.6s', delay: '.1s' },
-]
+const STAR_COUNT = 60
 
+// Purely decorative "holographic artifact from 2046": a correctly-built
+// CSS 3D cube (each face sized/placed with the standard cube recipe and
+// backface-visibility: hidden, so it reads as a clean solid instead of a
+// translucent overlapping mess), two tilted orbit rings carrying a
+// glowing satellite dot, a pulsing bloom halo, a canvas nebula behind it
+// (native Canvas 2D — no new dependency), and a light mouse-parallax
+// tilt. aria-hidden because it carries no information a screen reader
+// needs; the hero text next to it already says everything.
 export default function MemoryCore() {
+  const canvasRef = useRef(null)
+  const stageRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    const ctx = canvas.getContext('2d')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const size = 420
+    canvas.width = size * dpr
+    canvas.height = size * dpr
+    canvas.style.width = `${size}px`
+    canvas.style.height = `${size}px`
+    ctx.scale(dpr, dpr)
+
+    // Golden-angle spiral placement: even coverage without Math.random().
+    const stars = Array.from({ length: STAR_COUNT }, (_, i) => ({
+      angle: (i * 137.508 * Math.PI) / 180,
+      radius: 30 + ((i * 29) % 190),
+      speed: 0.12 + (i % 5) * 0.04,
+      size: 1 + (i % 3),
+      warm: i % 3 === 0,
+    }))
+
+    const cx = size / 2
+    const cy = size / 2
+    let frame = reduceMotion ? 600 : 0
+    let raf = null
+
+    function draw() {
+      ctx.clearRect(0, 0, size, size)
+      ctx.globalCompositeOperation = 'lighter'
+      for (const s of stars) {
+        const a = s.angle + frame * s.speed * 0.01
+        const x = cx + Math.cos(a) * s.radius
+        const y = cy + Math.sin(a) * s.radius * 0.5
+        const glow = s.size * 5
+        const grd = ctx.createRadialGradient(x, y, 0, x, y, glow)
+        const rgb = s.warm ? '255,210,63' : '127,216,255'
+        grd.addColorStop(0, `rgba(${rgb},.85)`)
+        grd.addColorStop(1, `rgba(${rgb},0)`)
+        ctx.fillStyle = grd
+        ctx.beginPath()
+        ctx.arc(x, y, glow, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    if (reduceMotion) {
+      draw()
+      return undefined
+    }
+
+    function loop() {
+      frame += 1
+      draw()
+      raf = requestAnimationFrame(loop)
+    }
+    function onVisibility() {
+      if (document.hidden) {
+        if (raf) cancelAnimationFrame(raf)
+        raf = null
+      } else if (!raf) {
+        loop()
+      }
+    }
+    loop()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return undefined
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+    if (reduceMotion || coarsePointer) return undefined
+
+    function onMove(e) {
+      const rect = stage.getBoundingClientRect()
+      const px = (e.clientX - rect.left) / rect.width - 0.5
+      const py = (e.clientY - rect.top) / rect.height - 0.5
+      stage.style.setProperty('--tilt-x', `${(-py * 16).toFixed(2)}deg`)
+      stage.style.setProperty('--tilt-y', `${(px * 16).toFixed(2)}deg`)
+    }
+    function onLeave() {
+      stage.style.setProperty('--tilt-x', '0deg')
+      stage.style.setProperty('--tilt-y', '0deg')
+    }
+    stage.addEventListener('pointermove', onMove)
+    stage.addEventListener('pointerleave', onLeave)
+    return () => {
+      stage.removeEventListener('pointermove', onMove)
+      stage.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
+
   return (
     <div className="memory-core" aria-hidden="true">
-      <div className="core-stage">
-        <div className="core-shape">
-          {SIDE_ANGLES.map((deg) => (
-            <span key={deg} className="core-face" style={{ '--face-rot': `${deg}deg` }} />
-          ))}
-          <span className="core-face core-face-top" />
-          <span className="core-face core-face-bottom" />
+      <canvas ref={canvasRef} className="core-nebula" />
+      <span className="core-glow" />
+      <div className="core-stage" ref={stageRef}>
+        <div className="core-tilt">
+          <div className="core-shape">
+            <span className="core-face face-front" />
+            <span className="core-face face-back" />
+            <span className="core-face face-right" />
+            <span className="core-face face-left" />
+            <span className="core-face face-top" />
+            <span className="core-face face-bottom" />
+          </div>
+          <span className="core-ring ring-a"><span className="ring-dot" /></span>
+          <span className="core-ring ring-b"><span className="ring-dot" /></span>
         </div>
-        <span className="core-ring core-ring-a" />
-        <span className="core-ring core-ring-b" />
-      </div>
-      <div className="core-particles">
-        {PARTICLES.map((p, i) => (
-          <span
-            key={i}
-            style={{ left: p.x, top: p.y, '--dur': p.dur, '--delay': p.delay }}
-          />
-        ))}
       </div>
     </div>
   )
