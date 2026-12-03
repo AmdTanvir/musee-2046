@@ -19,6 +19,7 @@ import exhibits from './data/exhibits.json'
 import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
 import { FavouritesProvider } from './favourites/FavouritesContext.jsx'
 import { ToastProvider, useToast } from './toast/ToastContext.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { visibleExhibits } from './casino/secretExhibits.js'
 import { useKonamiCode } from './casino/useKonamiCode.js'
 import ChipCounter from './casino/components/ChipCounter.jsx'
@@ -231,14 +232,16 @@ function AppShell() {
 
 export default function App() {
   return (
-    <MemoryProvider>
-      <CasinoProvider>
-        <FavouritesProvider>
-          <ToastProvider>
-            <AppShell />
-          </ToastProvider>
-        </FavouritesProvider>
-      </CasinoProvider>
-    </MemoryProvider>
+    <ErrorBoundary>
+      <MemoryProvider>
+        <CasinoProvider>
+          <FavouritesProvider>
+            <ToastProvider>
+              <AppShell />
+            </ToastProvider>
+          </FavouritesProvider>
+        </CasinoProvider>
+      </MemoryProvider>
+    </ErrorBoundary>
   )
 }
