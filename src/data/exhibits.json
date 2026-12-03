@@ -108,5 +108,85 @@
     "icon": "🤝",
     "summary": "Chaque citoyen consacre du temps aux projets de son quartier.",
     "story": "Souvenir du futur : de nombreux pays adoptent une semaine par an dédiée aux biens communs : réparation, jardins partagés, aide aux voisins."
+  },
+  {
+    "id": "convention-citoyenne-2019",
+    "title": "La Convention citoyenne pour le climat",
+    "year": 2019,
+    "room": "societe",
+    "type": "real",
+    "icon": "🗳️",
+    "summary": "150 citoyens tirés au sort réinventent la décision publique.",
+    "story": "En France, 150 citoyennes et citoyens tirés au sort planchent pendant des mois sur des mesures climatiques, prouvant qu'une démocratie peut aussi se penser autrement qu'en votant tous les cinq ans."
+  },
+  {
+    "id": "revenu-base-2017",
+    "title": "L'expérience du revenu de base",
+    "year": 2017,
+    "room": "societe",
+    "type": "real",
+    "icon": "💶",
+    "summary": "Un pays teste un revenu inconditionnel pour repenser la sécurité sociale.",
+    "story": "La Finlande verse pendant deux ans un revenu de base à des milliers de chômeurs tirés au sort, sans aucune condition. Résultat : plus de bien-être, sans effet négatif sur l'emploi — un pavé dans la mare des idées reçues."
+  },
+  {
+    "id": "semaine-4-jours-2032",
+    "title": "La semaine de quatre jours généralisée",
+    "year": 2032,
+    "room": "societe",
+    "type": "future",
+    "icon": "🕰️",
+    "summary": "Le temps de travail recule, le bien-être progresse.",
+    "story": "Souvenir du futur : après des années d'expérimentations concluantes, la semaine de quatre jours devient la norme dans la majorité des pays industrialisés. Productivité stable, santé mentale en hausse : le mythe du « travailler plus » s'efface."
+  },
+  {
+    "id": "alphago-2016",
+    "title": "AlphaGo bat le champion du monde",
+    "year": 2016,
+    "room": "communication",
+    "type": "real",
+    "icon": "🤖",
+    "summary": "Une intelligence artificielle bat le champion du monde de go.",
+    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en 2500 ans de pratique."
+  },
+  {
+    "id": "trou-noir-2019",
+    "title": "La première photo d'un trou noir",
+    "year": 2019,
+    "room": "espace",
+    "type": "real",
+    "icon": "🕳️",
+    "summary": "La première image d'un trou noir est révélée au monde.",
+    "story": "En combinant huit radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
+  },
+  {
+    "id": "fusion-2035",
+    "title": "La première centrale à fusion connectée",
+    "year": 2035,
+    "room": "energie",
+    "type": "future",
+    "icon": "🔆",
+    "summary": "La fusion nucléaire quitte enfin le laboratoire.",
+    "story": "Souvenir du futur : après un siècle de promesses, une centrale pilote à fusion fournit de l'électricité en continu au réseau, sans déchet de longue durée ni risque d'emballement. « Le soleil en bouteille » devient réalité."
+  },
+  {
+    "id": "recifs-coralliens-2038",
+    "title": "La renaissance des récifs coralliens",
+    "year": 2038,
+    "room": "climat",
+    "type": "future",
+    "icon": "🐠",
+    "summary": "Des coraux résistants à la chaleur redonnent vie aux océans.",
+    "story": "Souvenir du futur : des biologistes élèvent en laboratoire des souches de corail capables de supporter des eaux plus chaudes. Replantés à grande échelle, ils redonnent vie à des récifs que l'on croyait perdus."
+  },
+  {
+    "id": "bio-impression-organes-2033",
+    "title": "La bio-impression d'organes de routine",
+    "year": 2033,
+    "room": "sante",
+    "type": "future",
+    "icon": "🫀",
+    "summary": "Imprimer un organe de rechange devient un acte médical courant.",
+    "story": "Souvenir du futur : la bio-impression 3D, longtemps cantonnée aux prototypes, permet désormais de produire des tissus et organes compatibles avec le patient à partir de ses propres cellules — les listes d'attente pour une greffe commencent à se vider."
   }
 ]
