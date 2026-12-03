@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import TimeRoulette from '../components/TimeRoulette.jsx'
+import MemoryCore from '../components/MemoryCore.jsx'
 
 export default function Home() {
   return (
     <section className="hero">
       <p className="eyebrow">De retour de l'an 2046</p>
       <h1>Le Musée des Réussites de l'Humanité</h1>
+      <MemoryCore />
       <p className="lead">
         Nous avons vu le futur. Entre 2006 et 2046, l'Humanité a inventé, découvert et
         construit des merveilles. Nos souvenirs commencent déjà à s'effacer :
