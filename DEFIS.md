@@ -42,14 +42,29 @@ base de comparaison.
 architecturale)
 
 ### Litha Coffee Loading
-Animation de chargement thématique (« Le musée se matérialise… »),
-affichée une fois à l'arrivée sur le site (le temps que l'image de fond
-et les polices se stabilisent) — plus en Suspense par route depuis le
-durcissement d'EROOM ci-dessus, mais le composant reste conçu comme
-autonome : aucune prop ne dépend des données du musée, seules deux
-variables CSS (`--accent`, `--future`) suffisent à la réthémer, et le
-`prefers-reduced-motion` est géré en interne.
-→ `src/components/MemoryLoader.jsx`
+Le vrai cahier des charges de ce défi (lu en entier, pas seulement
+résumé) demande bien plus qu'un loader React : un **package npm publié**,
+une machine à café animée aux couleurs Litha Espresso, un mode
+indéterminé ET une vraie progression 0-100 %, une démo en ligne, un
+README, une vidéo de 60s — un livrable à part entière, pas une feature
+du site musée.
+
+→ **`packages/litha-coffee-loader/`** — package JS vanilla,
+zéro dépendance, publié prêt pour `npm publish` (ESM + CJS + UMD via
+esbuild), 8 tests automatisés (vitest + jsdom, y compris contre le
+bundle UMD final, pas juste la source), accessible (`role="dialog"`,
+focus trap, `prefers-reduced-motion`), 3 boissons, couleurs et messages
+personnalisables. Démo en ligne : `public/litha-coffee-loader/` (servie
+automatiquement par le déploiement du site principal).
+
+Reste à faire par l'équipe (nécessite vos accès, pas quelque chose que
+je peux faire) : `npm publish` depuis ce dossier (login npm requis), la
+vidéo de démonstration de 60s, et renseigner l'URL de démo réellement
+déployée dans le README du package.
+
+Le petit écran « Le musée se matérialise… » (`src/components/MemoryLoader.jsx`)
+reste dans le site principal comme à-côté sympa, mais ne prétend plus
+répondre à ce défi — gardé par honnêteté historique, pas par confusion.
 
 ### Ctrl+Alt+Lab (objet connecté & jumeau numérique)
 L'exposition « La renaissance des récifs coralliens » (2038) intègre un
