@@ -71,6 +71,14 @@ décor), plus une couche optionnelle de LLM :
    modèle Claude une réplique du croupier, selon le contexte de la manche. Le
    site fonctionne à 100 % sans cette clé (et en `npm run dev`, qui ne sert pas
    `/api`) : le croupier utilise alors ses répliques locales écrites à l'avance.
+4. **`src/search/query.js`** — un quatrième point de contact, plus discret : la
+   palette de commandes (`Ctrl`/`Cmd`+`K`) comprend des requêtes en langage
+   naturel comme « énergie après 2030 » ou « futur espace » (honnêtement, pas
+   un LLM : un parseur de mots-clés et de dates, 15 tests unitaires), et
+   `src/search/search.js` donne un badge « Recommandé » aux expositions de la
+   salle que le bandit de la Roulette estime actuellement la plus proche de
+   vos goûts — la recherche profite donc elle aussi de ce que le bandit a
+   appris, sans jamais remplacer une vraie correspondance textuelle.
 
 ## Liste complète des références Casino bonus
 

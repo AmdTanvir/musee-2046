@@ -6,6 +6,13 @@ import CroupierMascot from '../casino/components/CroupierMascot.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { playChipClink, playLose, playWin } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
+import { useToast } from '../toast/ToastContext.jsx'
+
+// Module-level, not component state: the "AI line unavailable" notice
+// should only ever appear once per session, even across remounts of
+// this page — otherwise, in the (common) case where no API key is
+// configured, every single round would toast the same non-news.
+let hasNotifiedAiFallback = false
 
 // Optional LLM layer: tries the Anthropic-backed /api/croupier route and
 // resolves to a line if it returns one, or null otherwise — for ANY
@@ -50,6 +57,7 @@ function drawCard(casino) {
 
 export default function Croupier() {
   const casino = useCasino()
+  const toast = useToast()
   const { chips, soundOn } = casino
   const [card, setCard] = useState(() => drawCard(casino))
   const [bet, setBet] = useState(1)
@@ -89,7 +97,12 @@ export default function Croupier() {
       exhibitTitle: card.exhibit.title,
       streak: outcome.streak,
     }).then((aiLine) => {
-      if (aiLine) setResult((prev) => (prev ? { ...prev, line: aiLine } : prev))
+      if (aiLine) {
+        setResult((prev) => (prev ? { ...prev, line: aiLine } : prev))
+      } else if (!hasNotifiedAiFallback) {
+        hasNotifiedAiFallback = true
+        toast.info('Répliques locales du croupier (IA non disponible) — le jeu reste inchangé.')
+      }
     })
   }
 

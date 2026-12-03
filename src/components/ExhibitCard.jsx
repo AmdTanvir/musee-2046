@@ -2,10 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMemory } from '../memory.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
+import { useFavourites } from '../favourites/FavouritesContext.jsx'
+import { useToast } from '../toast/ToastContext.jsx'
 
-export default function ExhibitCard({ exhibit }) {
+export default function ExhibitCard({ exhibit, style }) {
   const { fadeOf } = useMemory()
   const casino = useCasino()
+  const favourites = useFavourites()
+  const toast = useToast()
   const fade = fadeOf(exhibit)
   // fadeOf() already returns 0 for a restored exhibit (see memory.jsx),
   // so checking fade alone correctly stops showing this once restored.
@@ -26,10 +30,22 @@ export default function ExhibitCard({ exhibit }) {
   return (
     <article
       className={`card ${exhibit.type}${tilt ? ' tilting' : ''}`}
-      style={{ '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
+      style={{ ...style, '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setTilt(null)}
     >
+      <button
+        type="button"
+        className="card-favourite"
+        aria-pressed={favourites.isFavourite(exhibit.id)}
+        aria-label={favourites.isFavourite(exhibit.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+        onClick={() => {
+          const nowFavourite = favourites.toggleFavourite(exhibit.id)
+          toast.info(nowFavourite ? `♥ « ${exhibit.title} » ajouté aux favoris` : `« ${exhibit.title} » retiré des favoris`)
+        }}
+      >
+        {favourites.isFavourite(exhibit.id) ? '♥' : '🤍'}
+      </button>
       <span className="card-icon" aria-hidden="true">{exhibit.icon}</span>
       <p className="card-year">
         {exhibit.year}
@@ -46,7 +62,11 @@ export default function ExhibitCard({ exhibit }) {
             <button
               className="btn secondary"
               disabled={!casino.canRestore}
-              onClick={() => casino.restoreMemory(exhibit.id)}
+              onClick={() => {
+                if (casino.restoreMemory(exhibit.id)) {
+                  toast.success(`🪙 1 jeton dépensé — « ${exhibit.title} » est restauré`)
+                }
+              }}
             >
               🪙 Miser 1 jeton pour restaurer
             </button>

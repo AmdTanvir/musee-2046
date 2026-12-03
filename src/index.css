@@ -1,12 +1,56 @@
 /* System fonts + no external assets = light pages (eco-design). */
+
+/* ── Design tokens ─────────────────────────────────────────────────────
+   One consolidated scale for colour, spacing, radius, shadow, type and
+   motion. Dark is the default/base theme (unchanged from before); light,
+   system and the pre-existing high-contrast/Tapis vert modes all
+   override the same variable names, so every component below only ever
+   reads a token — never a literal colour or duration. */
 :root {
+  /* Colour */
   --bg: #0f1530;
   --surface: #1a2247;
+  --surface-2: #212b57; /* raised panels: dialogs, popovers, tooltips */
   --text: #f2f4ff;
   --muted: #b6bddb;
   --accent: #ffd23f;
+  --accent-contrast: #140f00; /* text colour to put on top of --accent */
   --future: #7fd8ff;
+  --danger: #ff6b6b;
+  --ok: #7fe8a0;
+  --border: rgba(242, 244, 255, .14);
+
+  /* Spacing scale */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+
+  /* Radius */
+  --radius-sm: 8px;
   --radius: 14px;
+  --radius-lg: 20px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .45);
+
+  /* Type scale */
+  --text-xs: .8rem;
+  --text-sm: .9rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(2em, 5vw, 3.2em);
+
+  /* Motion (ignored wholesale under prefers-reduced-motion, see bottom) */
+  --dur-fast: .15s;
+  --dur: .25s;
+  --dur-slow: .6s;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
   color: var(--text);
@@ -21,6 +65,16 @@ body { margin: 0; }
      actually establishes its own stacking context — otherwise the
      starfield canvas's z-index: -1 escapes to the document root and
      paints behind .app's own background instead of in front of it. */
+  /* color must be re-declared here (not just inherited from :root): a
+     plain element with no explicit `color` rule inherits the COMPUTED
+     value from the nearest ancestor that set one — which, without this
+     line, is :root's one-time resolution of var(--text) using the
+     DEFAULT dark palette. Changing --text on .app/.app.high-contrast/
+     .app.tapis-vert/.app[data-theme] would then silently not affect any
+     plain <p>/<h1> text (only elements that redeclare color: var(--text)
+     themselves). This is what made light mode's body text unreadable
+     (near-white on a near-white background) until this line was added. */
+  color: var(--text);
   position: relative; z-index: 0; min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem;
   /* Futuristic backdrop: a teamLab-style immersive digital-art photo
      (Unsplash, note-thanun — free licence, commercial use OK) with a
@@ -38,9 +92,57 @@ body { margin: 0; }
   background-attachment: fixed;
 }
 .app.big-text { font-size: 1.25rem; }
+
+/* ── Light theme ───────────────────────────────────────────────────────
+   Explicit choice (data-theme="light") or "system" when the OS prefers
+   light and the visitor hasn't explicitly forced dark. The dark hero
+   photo backdrop above reads poorly under a light UI, so light mode
+   swaps it for a plain, sober gradient instead of recolouring the photo. */
+@media (prefers-color-scheme: light) {
+  /* "System" mode: only applies when the visitor hasn't explicitly
+     forced dark, and never fights high-contrast. */
+  .app:not([data-theme="dark"]):not(.high-contrast) {
+    --bg: #f3f5fb;
+    --surface: #ffffff;
+    --surface-2: #eef1fa;
+    --text: #12152c;
+    --muted: #525a7a;
+    --accent: #9c6b00;
+    --accent-contrast: #ffffff;
+    --future: #0f6fa8;
+    --danger: #c23b3b;
+    --ok: #1f8a4c;
+    --border: rgba(18, 21, 44, .12);
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(15, 111, 168, .08), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 95% 110%, rgba(156, 107, 0, .07), transparent 60%),
+      var(--bg);
+  }
+}
+/* Explicit "light" choice: same tokens, always wins (placed after the
+   media query above so it overrides it on equal specificity, and
+   explicitly excludes high-contrast — that mode always takes priority). */
+.app[data-theme="light"]:not(.high-contrast) {
+  --bg: #f3f5fb;
+  --surface: #ffffff;
+  --surface-2: #eef1fa;
+  --text: #12152c;
+  --muted: #525a7a;
+  --accent: #9c6b00;
+  --accent-contrast: #ffffff;
+  --future: #0f6fa8;
+  --danger: #c23b3b;
+  --ok: #1f8a4c;
+  --border: rgba(18, 21, 44, .12);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(15, 111, 168, .08), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 95% 110%, rgba(156, 107, 0, .07), transparent 60%),
+    var(--bg);
+}
+
 .app.high-contrast {
-  --bg: #000; --surface: #000; --text: #fff; --muted: #fff;
-  --accent: #ffff00; --future: #00ffff;
+  --bg: #000; --surface: #000; --surface-2: #000; --text: #fff; --muted: #fff;
+  --accent: #ffff00; --accent-contrast: #000; --future: #00ffff; --border: #fff;
   /* Flatten to pure black — the decorative grid/glow would reduce the
      contrast this mode exists to guarantee. */
   background: #000;
@@ -52,27 +154,134 @@ a { color: var(--accent); }
 
 .skip-link {
   position: absolute; left: -9999px; top: 0;
-  background: var(--accent); color: #000; padding: .5rem 1rem; z-index: 10;
+  background: var(--accent); color: var(--accent-contrast); padding: .5rem 1rem; z-index: 10;
 }
 .skip-link:focus { left: 1rem; }
 
 .site-header {
   display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
-  padding: 1rem 1.5rem; background: var(--surface);
+  padding: 1rem 1.5rem; background: var(--surface); box-shadow: var(--shadow-sm);
 }
 .logo { font-weight: 800; font-size: 1.2em; text-decoration: none; }
-.site-header nav { display: flex; gap: 1rem; }
-.site-header nav a { color: var(--text); text-decoration: none; padding: .25rem .5rem; border-radius: 6px; }
-.site-header nav a.active { background: var(--accent); color: #000; }
-.a11y-tools { display: flex; gap: .5rem; }
+.site-header nav { display: flex; gap: .25rem; position: relative; }
+.site-header nav a {
+  position: relative; color: var(--text); text-decoration: none;
+  padding: .4rem .7rem; border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.site-header nav a:hover { background: var(--border); }
+.site-header nav a.active { background: var(--accent); color: var(--accent-contrast); }
+/* Slides under the active link (transform + width only); position/size
+   computed in App.jsx from the active link's own box. */
+.nav-indicator {
+  position: absolute; bottom: -6px; left: 0; height: 3px; border-radius: 999px;
+  background: var(--accent); transition: transform var(--dur) var(--ease), width var(--dur) var(--ease);
+  pointer-events: none;
+}
+.a11y-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
 .a11y-tools button, .btn {
   font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid var(--accent);
   background: transparent; color: var(--text); padding: .4rem .9rem;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
-.a11y-tools button[aria-pressed="true"], .btn { background: var(--accent); color: #000; font-weight: 700; text-decoration: none; display: inline-block; }
+.a11y-tools button[aria-pressed="true"], .btn {
+  background: var(--accent); color: var(--accent-contrast); font-weight: 700;
+  text-decoration: none; display: inline-block;
+}
 .btn.secondary { background: transparent; color: var(--text); }
+/* Press feedback: a quick scale-down, GPU-cheap (transform only). */
+.a11y-tools button:active, .btn:active { transform: scale(.96); }
+.a11y-tools button:hover, .btn:hover { box-shadow: var(--shadow-sm); }
 
 main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; outline: none; }
+
+/* ── Tooltip ───────────────────────────────────────────────────────────
+   Shown on hover AND focus (never hover-only — that would hide it from
+   keyboard users), dismissible with Escape. Opacity/transform only. */
+.tooltip-wrap { position: relative; display: inline-flex; }
+.tooltip-bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px);
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: .3rem .6rem; font-size: var(--text-xs);
+  white-space: nowrap; box-shadow: var(--shadow-sm); pointer-events: none;
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  z-index: 15;
+}
+.tooltip-bubble.is-open { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Modal (shared: command palette, shortcuts help) ──────────────────
+   A light glass panel: translucent surface-2 + blur, standing clearly
+   above the page without a heavy, opaque box. */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-start;
+  justify-content: center; padding: 10vh 1rem 1rem; background: rgba(0, 0, 0, .5);
+}
+.modal {
+  width: min(100%, 560px); background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); padding: 1.2rem; max-height: 70vh; overflow: hidden;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+@keyframes modal-pop { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal { animation: modal-pop var(--dur) var(--ease) both; }
+
+.palette-input {
+  font: inherit; font-size: var(--text-lg); padding: .6rem .8rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%;
+}
+.palette-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .2rem; }
+.palette-empty { padding: .8rem; color: var(--muted); }
+.palette-item {
+  display: flex; align-items: center; gap: .7rem; padding: .6rem .7rem; border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.palette-item.is-active, .palette-item:hover { background: var(--border); }
+.palette-icon { font-size: 1.2em; }
+.palette-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.palette-title { font-weight: 600; }
+.palette-subtitle { color: var(--muted); font-size: var(--text-xs); }
+.palette-badge {
+  font-size: var(--text-xs); background: var(--accent); color: var(--accent-contrast);
+  border-radius: 999px; padding: .1rem .5rem; font-weight: 700; white-space: nowrap;
+}
+
+.shortcuts-list { display: flex; flex-direction: column; gap: .5rem; margin: 0; }
+.shortcuts-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.shortcuts-row dt { margin: 0; }
+.shortcuts-row dd { margin: 0; color: var(--muted); }
+kbd {
+  font-family: inherit; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: .15rem .5rem; font-size: var(--text-xs);
+}
+.palette-trigger { display: inline-flex; align-items: center; gap: .5rem; }
+.palette-trigger kbd { background: transparent; }
+
+/* ── Toasts ────────────────────────────────────────────────────────────
+   Stacked bottom-left (clear of the museum guide, bottom-right). Used
+   only for real events — never decorative. */
+.toast-stack {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 25; display: flex;
+  flex-direction: column-reverse; gap: .5rem; width: min(90vw, 340px); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: .6rem;
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--future);
+  border-radius: var(--radius-sm); padding: .6rem .7rem; box-shadow: var(--shadow-md);
+  animation: toast-in var(--dur) var(--ease) both;
+}
+.toast-success { border-left-color: var(--ok); }
+.toast-warning { border-left-color: var(--accent); }
+.toast-error { border-left-color: var(--danger); }
+.toast-message { flex: 1; font-size: var(--text-sm); }
+.toast-close {
+  background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1em;
+  line-height: 1; padding: .2rem;
+}
+.toast-close:hover { color: var(--text); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none !important; }
+}
 
 .hero {
   text-align: center; padding: 4rem 0;
@@ -97,20 +306,38 @@ main:focus, main:focus-visible { outline: none; }
   display: grid; gap: 1.2rem; padding: 0; list-style: none;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
+/* Staggered scroll-reveal (see useReveal.js): opacity-only, so it never
+   competes with .card's own transform (tilt/hover-lift) pipeline. */
+.grid > * { opacity: 0; transition: opacity var(--dur-slow) var(--ease); transition-delay: calc(var(--i, 0) * 50ms); }
+.grid.is-visible > * { opacity: 1; }
+
+/* Page-enter transition: a plain fade, keyed by route so it replays on
+   every navigation (see the `key` prop on <Routes>/<main> in App.jsx). */
+@keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: page-enter var(--dur-slow) var(--ease) both; }
 .card {
+  position: relative;
   background: var(--surface); border-radius: var(--radius); padding: 1.3rem;
-  border: 1px solid transparent;
-  /* 3D tilt on mouse hover (CSS vars set by ExhibitCard); mouse-only and
-     neutralised under prefers-reduced-motion (see that query below). */
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  border: 1px solid var(--border);
+  /* One single transform pipeline so the mouse tilt (--rx/--ry, set by
+     ExhibitCard) and the hover/focus lift (--lift) never fight each
+     other — both just feed the same declaration. */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0)) translateZ(0);
   transform-style: preserve-3d;
-  transition: filter .8s, opacity .8s, transform .25s ease-out, box-shadow .25s;
+  transition: filter .8s, opacity .8s, transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
   will-change: transform;
 }
-.card.tilting { box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 210, 63, .25); }
+.card:hover, .card:focus-within { --lift: -4px; box-shadow: var(--shadow-md); border-color: var(--accent); }
+.card.tilting { box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
 .card.tilting .card-icon { display: inline-block; transform: translateZ(30px); }
 .card h2, .card h3 { margin: .3em 0; font-size: 1.15em; }
 .card-icon { font-size: 2em; }
+.card-favourite {
+  position: absolute; top: .7rem; right: .7rem; background: none; border: 0;
+  font-size: 1.3em; cursor: pointer; line-height: 1; padding: .2rem;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.card-favourite:hover { transform: scale(1.15); }
 .card-year { margin: 0; font-weight: 700; color: var(--accent); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .card.future { border-color: var(--future); }
 .card.future .card-year { color: var(--future); }
@@ -120,6 +347,12 @@ main:focus, main:focus-visible { outline: none; }
 .card.future { filter: blur(calc(var(--fade) * 3px)) grayscale(var(--fade)); opacity: calc(1 - var(--fade) * .5); }
 .card.future:hover, .card.future:focus-within { filter: none; opacity: 1; }
 .fading-note { font-style: italic; color: var(--future); font-size: .9em; }
+
+.section-heading { margin-top: 2.5rem; }
+.empty-state {
+  color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius);
+  padding: 2rem; text-align: center;
+}
 
 .exhibit { max-width: 70ch; }
 .slider { width: 100%; accent-color: var(--accent); margin: 1rem 0; }
@@ -206,6 +439,7 @@ main:focus, main:focus-visible { outline: none; }
   font-weight: 700; white-space: nowrap;
 }
 .chip-avatar { font-size: 1.3em; }
+.chip-count-animated { font-variant-numeric: tabular-nums; font-weight: 800; }
 
 .avatar-picker { display: flex; gap: .25rem; border: 0; padding: 0; margin: 0; }
 .avatar-picker button {
@@ -266,9 +500,20 @@ main:focus, main:focus-visible { outline: none; }
 @keyframes pointer-tick { from { transform: translateX(-50%) rotate(-8deg); } to { transform: translateX(-50%) rotate(6deg); } }
 .wheel-result { min-height: 1.4em; font-weight: 600; text-align: center; }
 
+/* ── Collapsible (animated disclosure, replaces native <details>) ───── */
+.collapsible-summary {
+  display: flex; align-items: center; gap: .5rem; width: 100%; text-align: left;
+  background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  padding: 0; color: var(--text);
+}
+.collapsible-caret { display: inline-block; transition: transform var(--dur) var(--ease); }
+.collapsible-summary[aria-expanded="true"] .collapsible-caret { transform: rotate(90deg); }
+.collapsible-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-slow) var(--ease); }
+.collapsible-body.is-open { grid-template-rows: 1fr; }
+.collapsible-inner { overflow: hidden; }
+
 /* Explainability panel */
-.why-panel { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.5rem 0; }
-.why-panel summary { cursor: pointer; font-weight: 700; }
+.why-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.5rem 0; }
 .why-content { margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
 .why-mascot { display: flex; gap: 1rem; align-items: flex-start; }
 .why-bars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; }
@@ -328,12 +573,14 @@ main:focus, main:focus-visible { outline: none; }
    #0b2e1a / #123d24 and #0b2e1a text on #e8c66b both exceed WCAG AA. */
 .app.tapis-vert {
   --surface: #123d24;
+  --surface-2: #164a2b;
   --text: #fdf6e3;
   --muted: #cfe9d6;
   --accent: #e8c66b;
+  --accent-contrast: #0b2e1a;
   --future: #ffe08a;
+  --border: rgba(253, 246, 227, .18);
 }
-.app.tapis-vert .btn, .app.tapis-vert .a11y-tools button[aria-pressed="true"] { color: #0b2e1a; }
 
 /* ── Starfield: a quiet site-wide deep-space backdrop ─────────────────
    Sits behind every route's content (negative z-index inside .app's
@@ -432,4 +679,7 @@ main:focus, main:focus-visible { outline: none; }
   .core-glow { opacity: .75; }
   .wheel-scene.is-spinning .wheel-pointer { animation: none; }
   .card { transform: none !important; }
+  .grid > * { opacity: 1 !important; }
+  .page-enter { animation: none !important; }
+  .modal { animation: none !important; }
 }

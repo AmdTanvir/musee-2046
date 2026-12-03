@@ -4,11 +4,13 @@ import exhibits from '../data/exhibits.json'
 import ExhibitCard from '../components/ExhibitCard.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { visibleExhibits } from '../casino/secretExhibits.js'
+import { useReveal } from '../hooks/useReveal.js'
 
 export default function Room() {
   const { roomId } = useParams()
   const { konamiUnlocked } = useCasino()
   const room = rooms.find((r) => r.id === roomId)
+  const [gridRef, visible] = useReveal()
 
   if (!room) return <p>Salle introuvable. <Link to="/salles">Retour aux salles</Link></p>
 
@@ -21,8 +23,8 @@ export default function Room() {
       <p><Link to="/salles">← Toutes les salles</Link></p>
       <h1><span aria-hidden="true">{room.icon} </span>{room.name}</h1>
       <p className="lead">{room.intro}</p>
-      <div className="grid">
-        {items.map((e) => <ExhibitCard key={e.id} exhibit={e} />)}
+      <div className={`grid ${visible ? 'is-visible' : ''}`} ref={gridRef}>
+        {items.map((e, i) => <ExhibitCard key={e.id} exhibit={e} style={{ '--i': i }} />)}
       </div>
     </section>
   )
