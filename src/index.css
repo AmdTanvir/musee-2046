@@ -127,6 +127,36 @@ main:focus, main:focus-visible { outline: none; }
 .twin-sparkline { width: 100%; height: 48px; color: var(--future); margin-bottom: .6rem; }
 .twin-status[role='alert'] { color: #ff6b6b; font-weight: 700; }
 
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ── Guide du musée (Frugal AI) ─────────────────────────────────────── */
+.museum-guide { position: fixed; bottom: 1rem; right: 1rem; z-index: 5; max-width: min(90vw, 340px); }
+.guide-panel {
+  margin-top: .6rem; background: var(--surface); border: 1px solid var(--future);
+  border-radius: var(--radius); padding: 1rem; max-height: 60vh; overflow-y: auto;
+}
+.guide-form { display: flex; gap: .5rem; margin: .6rem 0; }
+.guide-form input {
+  flex: 1; font: inherit; padding: .4rem .6rem; border-radius: 8px;
+  border: 1px solid var(--muted); background: var(--bg); color: var(--text);
+}
+.guide-results { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-direction: column; gap: .4rem; }
+.guide-results a { text-decoration: none; }
+
+/* ── Escape room ────────────────────────────────────────────────────── */
+.escape-room { max-width: 60ch; }
+.puzzle { background: var(--surface); border-radius: var(--radius); padding: 1.2rem; margin: 1rem 0; }
+.puzzle.solved { border: 1px solid var(--accent); }
+.puzzle form { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.puzzle input {
+  flex: 1; min-width: 10ch; font: inherit; padding: .4rem .6rem; border-radius: 8px;
+  border: 1px solid var(--muted); background: var(--bg); color: var(--text);
+}
+.puzzle-feedback { min-height: 1.4em; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

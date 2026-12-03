@@ -44,13 +44,24 @@ par erreur — et qui prolongent la fiction du narrateur à la mémoire
 défaillante.
 → `BUGS_INTENTIONNELS.md`
 
-## 🔜 En cours
+### Frugal AI Challenge 2026
+« 🧭 Guide du musée », disponible sur toutes les pages : répond aux
+questions (salle, année, mot-clé) par simple correspondance de mots-clés
+sur les données déjà embarquées — zéro appel réseau, zéro poids de modèle,
+fonctionne même hors-ligne puisqu'il n'a jamais eu besoin d'être en ligne.
+Cohérent avec le « aucun cookie, aucun tracking, aucune ressource
+externe » déjà affirmé dans le README.
+→ `src/components/MuseumGuide.jsx`
 
-- **Frugal AI Challenge 2026** — guide IA du musée, local et hors-ligne
-  (sans appel réseau), pensé pour rester cohérent avec le « aucun cookie,
-  aucun tracking, aucune ressource externe » déjà affirmé dans le README.
-- **Cyber Escape Challenge** — mini salle-énigme intégrée au musée,
-  thème : « protéger les souvenirs de la corruption ».
+### Cyber Escape Challenge
+Salle secrète (🔒 dans le pied de page, `/salle-secrete`) : trois énigmes
+à résoudre dans l'ordre pour « sécuriser » la salle contre la corruption
+des souvenirs. La première énigme réutilise directement l'incohérence
+JWST du défi « Bug dans la matrice » — deux défis qui se répondent l'un
+l'autre plutôt que d'être juxtaposés. La troisième énigme (quelle salle a
+le plus d'expositions) est calculée en direct depuis les vraies données,
+jamais codée en dur.
+→ `src/pages/Escape.jsx`
 
 ## 📝 À faire par l'équipe (hors code)
 

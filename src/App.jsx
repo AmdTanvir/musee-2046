@@ -3,6 +3,7 @@ import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { MemoryProvider } from './memory.jsx'
 import MemoryLoader from './components/MemoryLoader.jsx'
 import EcoBadge from './components/EcoBadge.jsx'
+import MuseumGuide from './components/MuseumGuide.jsx'
 
 // Lazy-loaded: each route ships as its own chunk, so navigating around the
 // museum after first load costs 0 extra bytes for pages you haven't
@@ -13,6 +14,7 @@ const Room = lazy(() => import('./pages/Room.jsx'))
 const Exhibit = lazy(() => import('./pages/Exhibit.jsx'))
 const Timeline = lazy(() => import('./pages/Timeline.jsx'))
 const Legal = lazy(() => import('./pages/Legal.jsx'))
+const Escape = lazy(() => import('./pages/Escape.jsx'))
 
 // Reads/writes a display preference safely (storage can fail in some browsers).
 function usePref(key, initial) {
@@ -66,15 +68,21 @@ export default function App() {
               <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
               <Route path="/frise" element={<Timeline />} />
               <Route path="/mentions-legales" element={<Legal />} />
+              <Route path="/salle-secrete" element={<Escape />} />
               <Route path="*" element={<p>Page introuvable.</p>} />
             </Routes>
           </Suspense>
         </main>
 
         <footer className="site-footer">
-          <p>Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> · Aucun cookie de suivi</p>
+          <p>
+            Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> ·
+            Aucun cookie de suivi · <NavLink to="/salle-secrete" title="Salle sécurisée">🔒</NavLink>
+          </p>
           <EcoBadge />
         </footer>
+
+        <MuseumGuide />
       </div>
     </MemoryProvider>
   )
