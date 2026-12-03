@@ -1,0 +1,51 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "A modal loading animation shaped like an espresso machine filling a cup — framework-agnostic, zero dependencies. Built for the Litha Coffee Loading défi (Nuit de l'Info 2026).",
+  "type": "module",
+  "main": "dist/litha-coffee-loader.cjs",
+  "module": "dist/litha-coffee-loader.esm.js",
+  "unpkg": "dist/litha-coffee-loader.umd.js",
+  "exports": {
+    ".": {
+      "import": "./dist/litha-coffee-loader.esm.js",
+      "require": "./dist/litha-coffee-loader.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.js",
+    "test": "vitest run",
+    "demo": "cp dist/litha-coffee-loader.umd.js demo/ 2>/dev/null; npx serve demo"
+  },
+  "keywords": [
+    "loader",
+    "loading",
+    "spinner",
+    "modal",
+    "animation",
+    "coffee",
+    "ui",
+    "nuitdelinfo"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AmdTanvir/musee-2046.git",
+    "directory": "packages/litha-coffee-loader"
+  },
+  "homepage": "https://github.com/AmdTanvir/musee-2046/tree/main/packages/litha-coffee-loader#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "jsdom": "^25.0.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litha Coffee Loader — démo</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 2rem; text-align: center;
+    background: #1b120c; color: #f5ead9;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  h1 { margin: 0; font-size: 1.6rem; }
+  p.lead { max-width: 50ch; color: #cbb89f; margin: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; max-width: 640px; }
+  button {
+    font: inherit; cursor: pointer; padding: .6rem 1.1rem; border-radius: 999px;
+    border: 2px solid #b5651d; background: transparent; color: #f5ead9;
+  }
+  button:hover, button:focus-visible { background: #b5651d; color: #1b120c; }
+  footer { font-size: .8em; color: #cbb89f; opacity: .6; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <h1>☕ Litha Coffee Loader</h1>
+  <p class="lead">
+    Démo du composant — framework-agnostic, zéro dépendance, publié sur npm sous
+    <code>litha-coffee-loader</code>. Essayez les boutons ci-dessous.
+  </p>
+
+  <div class="controls">
+    <button id="btn-indeterminate">Chargement indéterminé</button>
+    <button id="btn-progress">Progression réelle 0→100%</button>
+    <button id="btn-cappuccino">Cappuccino + messages</button>
+    <button id="btn-stop">Arrêter manuellement</button>
+  </div>
+
+  <footer>Nuit de l'Info 2026 — défi Litha Coffee Loading</footer>
+
+  <script src="./litha-coffee-loader.umd.js"></script>
+  <script>
+    let current = null
+
+    document.getElementById('btn-indeterminate').addEventListener('click', () => {
+      current = new LithaCoffeeLoader({ message: 'Préparation en cours…' })
+      current.show()
+      setTimeout(() => current.complete(), 3000)
+    })
+
+    document.getElementById('btn-progress').addEventListener('click', () => {
+      current = new LithaCoffeeLoader({ message: 'Téléchargement…' })
+      current.show({ progress: 0 })
+      let p = 0
+      const id = setInterval(() => {
+        p += 10
+        current.setProgress(p)
+        if (p >= 100) {
+          clearInterval(id)
+          current.complete()
+        }
+      }, 250)
+    })
+
+    document.getElementById('btn-cappuccino').addEventListener('click', () => {
+      current = new LithaCoffeeLoader({
+        drink: 'cappuccino',
+        messages: [
+          'On chauffe la machine…',
+          'Patience, le café, ça se mérite ☕',
+          'Presque prêt, respirez les arômes…',
+        ],
+      })
+      current.show()
+      setTimeout(() => current.complete('Votre cappuccino est prêt !'), 4000)
+    })
+
+    document.getElementById('btn-stop').addEventListener('click', () => {
+      if (current) current.hide()
+    })
+  </script>
+</body>
+</html>
