@@ -8,9 +8,14 @@ import { playChipClink, playLose, playWin } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
 
 function drawCard(casino) {
+  const visible = visibleExhibits(exhibits, casino.konamiUnlocked)
   const roomId = casino.pickCroupierRoom(casino.roomIds)
-  const roomExhibits = visibleExhibits(exhibits, casino.konamiUnlocked).filter((e) => e.room === roomId)
-  const exhibit = roomExhibits[Math.floor(Math.random() * roomExhibits.length)]
+  // Every room currently has several exhibits, but fall back to any
+  // visible exhibit rather than crash if a future content edit ever
+  // leaves a room momentarily empty.
+  const roomExhibits = visible.filter((e) => e.room === roomId)
+  const pool = roomExhibits.length > 0 ? roomExhibits : visible
+  const exhibit = pool[Math.floor(Math.random() * pool.length)]
   const isBluffing = casino.rollCroupierBluff(roomId, exhibit.type)
   const announcedType = isBluffing
     ? (exhibit.type === 'real' ? 'future' : 'real')
@@ -60,7 +65,9 @@ export default function Croupier() {
       <p className="eyebrow">Le Casino du Temps</p>
       <h1>Le Croupier bluffe : Vrai ou Futur ?</h1>
       <div className="croupier-intro">
-        <CroupierMascot mood={result ? (result.playerWon ? 'sly' : 'happy') : 'neutral'} />
+        {/* playerWon = the croupier LOST this round, so it's the "good
+            loser" (happy) face; the croupier only looks sly when it wins. */}
+        <CroupierMascot mood={result ? (result.playerWon ? 'happy' : 'sly') : 'neutral'} />
         <p className="lead">
           Je tire une carte du musée et je vous annonce ce qu'elle est. Problème :
           je mens parfois. À vous de deviner — « il dit vrai » ou « il bluffe » ?
