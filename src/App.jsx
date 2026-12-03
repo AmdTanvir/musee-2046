@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { MemoryProvider } from './memory.jsx'
 import MemoryLoader from './components/MemoryLoader.jsx'
 import EcoBadge from './components/EcoBadge.jsx'
@@ -11,6 +11,17 @@ import Exhibit from './pages/Exhibit.jsx'
 import Timeline from './pages/Timeline.jsx'
 import Legal from './pages/Legal.jsx'
 import Escape from './pages/Escape.jsx'
+import Roulette from './pages/Roulette.jsx'
+import Croupier from './pages/Croupier.jsx'
+import NotFound from './pages/NotFound.jsx'
+import exhibits from './data/exhibits.json'
+import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
+import { visibleExhibits } from './casino/secretExhibits.js'
+import { useKonamiCode } from './casino/useKonamiCode.js'
+import ChipCounter from './casino/components/ChipCounter.jsx'
+import AvatarPicker from './casino/components/AvatarPicker.jsx'
+import JackpotOverlay from './casino/components/JackpotOverlay.jsx'
+import { playJackpot } from './casino/sounds.js'
 
 // EROOM défi: every page's real weight must be ≤2/3 of the one before it,
 // for ANY navigation order a visitor (or a judge) might take. Per-route
@@ -33,73 +44,117 @@ function usePref(key, initial) {
   return [value, setValue]
 }
 
-export default function App() {
+// Pulled out so it renders *inside* CasinoProvider (it needs useCasino()).
+function AppShell() {
   const [contrast, setContrast] = usePref('contrast', false)
   const [bigText, setBigText] = usePref('bigText', false)
+  const [showJackpot, setShowJackpot] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const casino = useCasino()
 
-  // Litha Coffee Loading défi: a themed "materialising" splash on first
-  // mount only (there's nothing left to lazy-load per-route any more —
-  // see the EROOM note above), timed to roughly how long the background
-  // image + fonts take to settle in.
   const [arriving, setArriving] = useState(true)
   useEffect(() => {
     const id = setTimeout(() => setArriving(false), 700)
     return () => clearTimeout(id)
   }, [])
 
-  // Move focus to main content on page change (helps screen-reader & keyboard users).
   useEffect(() => {
     document.getElementById('main')?.focus()
     window.scrollTo(0, 0)
   }, [location.pathname])
 
+  // Casino bonus reference: Konami code unlocks a hidden exhibit.
+  useKonamiCode(() => {
+    casino.unlockKonami()
+    setShowJackpot(true)
+    if (casino.soundOn) playJackpot()
+  })
+
+  // Casino bonus reference: "Mise au hasard" — jump to a random exhibit
+  // from anywhere on the site.
+  const goRandom = () => {
+    const pool = visibleExhibits(exhibits, casino.konamiUnlocked)
+    const pick = pool[Math.floor(Math.random() * pool.length)]
+    if (pick) navigate(`/oeuvre/${pick.id}`)
+  }
+
+  return (
+    <div
+      className={`app ${contrast ? 'high-contrast' : ''} ${bigText ? 'big-text' : ''} ${casino.tapisVert ? 'tapis-vert' : ''}`}
+    >
+      <a href="#main" className="skip-link">Aller au contenu</a>
+
+      <header className="site-header">
+        <NavLink to="/" className="logo">Musée 2046</NavLink>
+        <nav aria-label="Navigation principale">
+          <NavLink to="/salles">Salles</NavLink>
+          <NavLink to="/frise">Frise</NavLink>
+          <NavLink to="/roulette">🎡 Casino</NavLink>
+        </nav>
+        <div className="header-casino">
+          <ChipCounter />
+          <AvatarPicker />
+        </div>
+        <div className="a11y-tools">
+          <button aria-pressed={contrast} onClick={() => setContrast(!contrast)}>
+            Contraste élevé
+          </button>
+          <button aria-pressed={bigText} onClick={() => setBigText(!bigText)}>
+            A+ Texte
+          </button>
+          <button aria-pressed={casino.tapisVert} onClick={() => casino.setTapisVert(!casino.tapisVert)}>
+            🟩 Tapis vert
+          </button>
+          <button
+            aria-pressed={casino.soundOn}
+            onClick={() => casino.setSoundOn(!casino.soundOn)}
+            aria-label={casino.soundOn ? 'Désactiver les sons' : 'Activer les sons'}
+          >
+            {casino.soundOn ? '🔊' : '🔇'} Sons
+          </button>
+          <button onClick={goRandom}>🎲 Mise au hasard</button>
+        </div>
+      </header>
+
+      <main id="main" tabIndex="-1">
+        {arriving ? <MemoryLoader label="Le musée se matérialise…" /> : (
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/salles" element={<Rooms />} />
+            <Route path="/salle/:roomId" element={<Room />} />
+            <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
+            <Route path="/frise" element={<Timeline />} />
+            <Route path="/mentions-legales" element={<Legal />} />
+            <Route path="/salle-secrete" element={<Escape />} />
+            <Route path="/roulette" element={<Roulette />} />
+            <Route path="/croupier" element={<Croupier />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <p>
+          Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> ·
+          Aucun cookie de suivi · <NavLink to="/salle-secrete" title="Salle sécurisée">🔒</NavLink>
+        </p>
+        <EcoBadge />
+      </footer>
+
+      <MuseumGuide />
+
+      {showJackpot && <JackpotOverlay onClose={() => setShowJackpot(false)} />}
+    </div>
+  )
+}
+
+export default function App() {
   return (
     <MemoryProvider>
-      <div className={`app ${contrast ? 'high-contrast' : ''} ${bigText ? 'big-text' : ''}`}>
-        <a href="#main" className="skip-link">Aller au contenu</a>
-
-        <header className="site-header">
-          <NavLink to="/" className="logo">Musée 2046</NavLink>
-          <nav aria-label="Navigation principale">
-            <NavLink to="/salles">Salles</NavLink>
-            <NavLink to="/frise">Frise</NavLink>
-          </nav>
-          <div className="a11y-tools">
-            <button aria-pressed={contrast} onClick={() => setContrast(!contrast)}>
-              Contraste élevé
-            </button>
-            <button aria-pressed={bigText} onClick={() => setBigText(!bigText)}>
-              A+ Texte
-            </button>
-          </div>
-        </header>
-
-        <main id="main" tabIndex="-1">
-          {arriving ? <MemoryLoader label="Le musée se matérialise…" /> : (
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/salles" element={<Rooms />} />
-              <Route path="/salle/:roomId" element={<Room />} />
-              <Route path="/oeuvre/:exhibitId" element={<Exhibit />} />
-              <Route path="/frise" element={<Timeline />} />
-              <Route path="/mentions-legales" element={<Legal />} />
-              <Route path="/salle-secrete" element={<Escape />} />
-              <Route path="*" element={<p>Page introuvable.</p>} />
-            </Routes>
-          )}
-        </main>
-
-        <footer className="site-footer">
-          <p>
-            Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> ·
-            Aucun cookie de suivi · <NavLink to="/salle-secrete" title="Salle sécurisée">🔒</NavLink>
-          </p>
-          <EcoBadge />
-        </footer>
-
-        <MuseumGuide />
-      </div>
+      <CasinoProvider>
+        <AppShell />
+      </CasinoProvider>
     </MemoryProvider>
   )
 }

@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import exhibits from '../data/exhibits.json'
 import ExhibitCard from '../components/ExhibitCard.jsx'
+import { useCasino } from '../casino/CasinoContext.jsx'
+import { visibleExhibits } from '../casino/secretExhibits.js'
 
 export default function Timeline() {
   const [year, setYear] = useState(2046)
-  const items = exhibits.filter((e) => e.year <= year).sort((a, b) => a.year - b.year)
+  const { konamiUnlocked } = useCasino()
+  const items = visibleExhibits(exhibits, konamiUnlocked)
+    .filter((e) => e.year <= year)
+    .sort((a, b) => a.year - b.year)
 
   return (
     <section>

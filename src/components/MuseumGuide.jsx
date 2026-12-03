@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import rooms from '../data/rooms.json'
 import exhibits from '../data/exhibits.json'
+import CroupierMascot from '../casino/components/CroupierMascot.jsx'
 
 // Frugal AI Challenge: a "guide" with zero network calls, zero model
 // weights, zero external dependency — just keyword matching against data
@@ -53,7 +54,7 @@ export default function MuseumGuide() {
         aria-controls="guide-panel"
         onClick={() => setOpen((v) => !v)}
       >
-        🧭 Guide du musée
+        <CroupierMascot size={24} /> Guide du musée
       </button>
 
       {open && (

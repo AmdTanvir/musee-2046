@@ -189,5 +189,16 @@
     "icon": "🫀",
     "summary": "Imprimer un organe de rechange devient un acte médical courant.",
     "story": "Souvenir du futur : la bio-impression 3D, longtemps cantonnée aux prototypes, permet désormais de produire des tissus et organes compatibles avec le patient à partir de ses propres cellules — les listes d'attente pour une greffe commencent à se vider."
+  },
+  {
+    "id": "konami-2046",
+    "title": "Le Code Secret",
+    "year": 2046,
+    "room": "communication",
+    "type": "future",
+    "icon": "🕹️",
+    "summary": "Un easter egg légendaire traverse le temps jusqu'ici.",
+    "story": "Souvenir du futur : en 1986, un développeur japonais glisse une suite de touches dans un jeu vidéo pour le rendre plus facile à tester. Quarante ans plus tard, on tape encore ↑↑↓↓←→←→BA pour le plaisir — y compris dans des musées qui n'existent pas encore.",
+    "secret": true
   }
 ]

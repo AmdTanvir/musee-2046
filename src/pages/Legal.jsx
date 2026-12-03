@@ -16,6 +16,22 @@ export default function Legal() {
         aucun outil de mesure d'audience. Vos préférences d'affichage (contraste, taille du
         texte) restent uniquement dans votre navigateur.
       </p>
+      <p>
+        Le Casino du Temps (jetons de mémoire, avatar, préférences de son et de thème,
+        progression de la roulette et du croupier) fonctionne sur le même principe : tout
+        est stocké uniquement dans le <code>localStorage</code> de votre appareil, jamais
+        envoyé à un serveur, jamais partagé. Vider les données de ce site dans votre
+        navigateur efface entièrement votre progression.
+      </p>
+      <p>
+        Une seule exception, optionnelle : si l'équipe a configuré une clé d'API Anthropic
+        côté serveur, le jeu « Vrai ou Futur ? » peut demander à un modèle Claude de générer
+        une réplique du croupier. Cette requête envoie uniquement le contexte de la manche
+        (le résultat, le titre de l'exposition, votre série de victoires) — jamais de donnée
+        personnelle, jamais votre identité ni votre appareil. Le jeu fonctionne entièrement
+        sans cette fonctionnalité : en son absence, le croupier utilise ses répliques
+        locales, écrites à l'avance.
+      </p>
 
       <h2>Contact</h2>
       <p>[email de l'équipe]</p>

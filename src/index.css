@@ -176,6 +176,103 @@ main:focus, main:focus-visible { outline: none; }
 }
 .puzzle-feedback { min-height: 1.4em; }
 
+/* ── Casino du Temps ───────────────────────────────────────────────── */
+
+.header-casino { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+
+.chip-counter {
+  display: inline-flex; align-items: center; gap: .4rem; margin: 0;
+  font-weight: 700; white-space: nowrap;
+}
+.chip-avatar { font-size: 1.3em; }
+
+.avatar-picker { display: flex; gap: .25rem; border: 0; padding: 0; margin: 0; }
+.avatar-picker button {
+  font-size: 1.1em; line-height: 1; padding: .3rem .5rem; border-radius: 999px;
+  border: 2px solid transparent; background: transparent; cursor: pointer;
+}
+.avatar-picker button[aria-pressed="true"] { border-color: var(--accent); }
+
+.restore-box { margin-top: .5rem; display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+
+.exhibit-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* Wheel */
+.wheel-area { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 2rem 0; }
+.wheel-wrap { position: relative; width: min(70vw, 280px); }
+.wheel-svg { width: 100%; height: auto; display: block; transition: transform 2.6s cubic-bezier(.2, .8, .2, 1); }
+.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 1.4em; color: var(--accent); }
+.wheel-result { min-height: 1.4em; font-weight: 600; text-align: center; }
+
+/* Explainability panel */
+.why-panel { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.why-panel summary { cursor: pointer; font-weight: 700; }
+.why-content { margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.why-mascot { display: flex; gap: 1rem; align-items: flex-start; }
+.why-bars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+.why-bars li { display: grid; grid-template-columns: minmax(10ch, 1fr) minmax(80px, 2fr) auto; gap: .6rem; align-items: center; }
+.why-bar-track { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; }
+.why-bar-fill { display: block; height: 100%; background: var(--future); border-radius: 999px; transition: width .6s ease; }
+.why-pct { font-variant-numeric: tabular-nums; font-size: .85em; white-space: nowrap; }
+
+/* Guided tour */
+.tour { margin-top: 2rem; }
+.tour-item { display: flex; flex-direction: column; gap: .5rem; }
+
+.roulette-footer { margin-top: 2rem; }
+
+/* Croupier card */
+.croupier-intro { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+.croupier-card { perspective: 1200px; max-width: 420px; margin: 0 auto 1.5rem; }
+.croupier-card-inner {
+  position: relative; min-height: 220px; transition: transform .6s;
+  transform-style: preserve-3d;
+}
+.croupier-card-inner.flipped { transform: rotateY(180deg); }
+.croupier-card-front, .croupier-card-back {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius);
+  padding: 1.3rem; display: flex; flex-direction: column; gap: .4rem; justify-content: center;
+}
+.croupier-card-back { transform: rotateY(180deg); }
+.croupier-claim { font-size: 1.2em; font-weight: 700; margin-top: .5rem; }
+
+.croupier-controls { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+.croupier-controls fieldset { border: 0; padding: 0; display: flex; gap: 1rem; }
+.bet-choice { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; }
+.croupier-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+.croupier-result { text-align: center; display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.result-win { color: var(--future); font-weight: 700; font-size: 1.1em; }
+.result-lose { color: #ff8a8a; font-weight: 700; font-size: 1.1em; }
+.croupier-line { font-style: italic; }
+.croupier-gift { background: var(--surface); border: 1px dashed var(--accent); border-radius: var(--radius); padding: .6rem 1rem; }
+.croupier-footer { margin-top: 2rem; text-align: center; }
+
+/* Jackpot overlay (Konami code) */
+.jackpot-overlay {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .78); padding: 1rem; cursor: pointer;
+}
+.jackpot-box {
+  background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius);
+  padding: 2rem; max-width: 420px; text-align: center; cursor: auto;
+}
+.jackpot-title { font-size: 1.6em; font-weight: 800; color: var(--accent); margin-top: 0; }
+
+/* "Mode Tapis vert" — CSS variables only, no new image assets. The
+   ambient background photo stays as-is; what changes is every surface
+   the visitor actually reads/clicks. Contrast checked: #fdf6e3 text on
+   #0b2e1a / #123d24 and #0b2e1a text on #e8c66b both exceed WCAG AA. */
+.app.tapis-vert {
+  --surface: #123d24;
+  --text: #fdf6e3;
+  --muted: #cfe9d6;
+  --accent: #e8c66b;
+  --future: #ffe08a;
+}
+.app.tapis-vert .btn, .app.tapis-vert .a11y-tools button[aria-pressed="true"] { color: #0b2e1a; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
