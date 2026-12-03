@@ -16,11 +16,26 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 
-.app { min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem; }
+.app {
+  min-height: 100vh; display: flex; flex-direction: column; font-size: 1rem;
+  /* Futuristic backdrop: a soft two-tone glow + a faint holographic grid,
+     built entirely from CSS gradients — zero external image, zero extra
+     bytes, in keeping with the EROOM défi's "as light as possible" story. */
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(127, 216, 255, .16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 95% 110%, rgba(255, 210, 63, .10), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(127, 216, 255, .05) 0, rgba(127, 216, 255, .05) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(90deg, rgba(127, 216, 255, .05) 0, rgba(127, 216, 255, .05) 1px, transparent 1px, transparent 48px),
+    var(--bg);
+  background-attachment: fixed;
+}
 .app.big-text { font-size: 1.25rem; }
 .app.high-contrast {
   --bg: #000; --surface: #000; --text: #fff; --muted: #fff;
   --accent: #ffff00; --future: #00ffff;
+  /* Flatten to pure black — the decorative grid/glow would reduce the
+     contrast this mode exists to guarantee. */
+  background: #000;
 }
 .app.high-contrast .card { border: 2px solid #fff; }
 
