@@ -764,3 +764,23 @@ main:focus, main:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .glitch-flash { animation: none !important; }
 }
+
+/* ── Casino lobby (Roulette page header) ──────────────────────────────
+   Three "tables" as a visual floor plan — not real spatial navigation,
+   just enough framing to read as a place rather than a single widget. */
+.casino-lobby {
+  display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 1.5rem 0 2.5rem; text-decoration: none;
+}
+.lobby-table {
+  display: flex; flex-direction: column; gap: .4rem; text-decoration: none; color: inherit;
+  text-align: center; align-items: center;
+}
+.lobby-table h2 { margin: 0; font-size: 1.1em; }
+.lobby-table-icon { font-size: 2.2em; }
+.lobby-table:hover, .lobby-table:focus-visible { border-color: var(--accent); }
+
+/* ── Historique ────────────────────────────────────────────────────── */
+.historique-stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1.5rem 0; }
+.historique-stat { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; }
+.historique-stat-value { font-size: 2em; font-weight: 800; font-variant-numeric: tabular-nums; }

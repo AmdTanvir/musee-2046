@@ -10,6 +10,7 @@ import { getObservationCount } from '../casino/bandit.js'
 import { playWheelTick } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
 import { landingRotation } from '../casino/wheel.js'
+import { useHistory } from '../casino/HistoryContext.jsx'
 
 const SECTOR_COLORS = ['#ffd23f', '#7fd8ff', '#ff6b6b', '#8ad1a1', '#c99bff', '#ffb37f']
 const SPIN_DURATION_MS = 4200 // keep in sync with .wheel-svg transition in index.css
@@ -52,6 +53,7 @@ function buildSectors(weights) {
 
 export default function Roulette() {
   const casino = useCasino()
+  const history = useHistory()
   const { chips, soundOn, wheelWeights } = casino
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
@@ -120,6 +122,7 @@ export default function Roulette() {
       // announced room and guided tour must match that, not the
       // (possibly invalid) id the bandit originally returned.
       setTourRoomId(chosen.room.id)
+      history?.record({ type: 'spin', roomId: chosen.room.id })
     }, reduced ? 150 : SPIN_DURATION_MS)
   }
 
@@ -137,8 +140,32 @@ export default function Roulette() {
 
   return (
     <section className="roulette-page">
-      <p className="eyebrow">Le Casino du Temps</p>
-      <h1>La Roulette du Destin</h1>
+      <p className="eyebrow">Bienvenue au</p>
+      <h1>Casino du Temps</h1>
+      <p className="lead">
+        Trois tables, un seul principe : aucune mise réelle, et la maison apprend de vous
+        pour mieux vous faire découvrir le musée — jamais pour vous piéger.
+      </p>
+
+      <nav className="casino-lobby" aria-label="Tables du Casino du Temps">
+        <a href="#roue-du-destin" className="lobby-table card">
+          <span className="lobby-table-icon" aria-hidden="true">🎡</span>
+          <h2>La Roulette du Destin</h2>
+          <p className="muted">Laissez la roue choisir votre prochaine salle.</p>
+        </a>
+        <Link to="/croupier" className="lobby-table card">
+          <span className="lobby-table-icon" aria-hidden="true">🃏</span>
+          <h2>Le Croupier</h2>
+          <p className="muted">« Vrai ou Futur ? » — un duel de mémoire.</p>
+        </Link>
+        <Link to="/historique" className="lobby-table card">
+          <span className="lobby-table-icon" aria-hidden="true">📜</span>
+          <h2>Historique</h2>
+          <p className="muted">Vos tours de roue, vos manches, votre salle favorite.</p>
+        </Link>
+      </nav>
+
+      <h2 id="roue-du-destin" className="section-heading">La Roulette du Destin</h2>
       <p className="lead">
         Laissez la roue choisir votre prochaine salle. Elle a l'air de tourner au hasard —
         en réalité, elle apprend peu à peu ce que vous aimez, sans jamais s'enfermer dans

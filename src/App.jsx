@@ -17,11 +17,13 @@ import Roulette from './pages/Roulette.jsx'
 import Croupier from './pages/Croupier.jsx'
 import Memographe from './pages/Memographe.jsx'
 import Carnet from './pages/Carnet.jsx'
+import Historique from './pages/Historique.jsx'
 import NotFound from './pages/NotFound.jsx'
 import exhibits from './data/exhibits.json'
 import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
 import { FavouritesProvider } from './favourites/FavouritesContext.jsx'
 import { ToastProvider, useToast } from './toast/ToastContext.jsx'
+import { HistoryProvider } from './casino/HistoryContext.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { visibleExhibits } from './casino/secretExhibits.js'
 import { useKonamiCode } from './casino/useKonamiCode.js'
@@ -208,6 +210,7 @@ function AppShell() {
               {/* Deliberately not in <nav> — reached via the Guide du musée's
                   breadcrumb (after 3 exhibits opened) or a direct URL. */}
               <Route path="/carnet" element={<Carnet />} />
+              <Route path="/historique" element={<Historique />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
@@ -246,7 +249,9 @@ export default function App() {
         <CasinoProvider>
           <FavouritesProvider>
             <ToastProvider>
-              <AppShell />
+              <HistoryProvider>
+                <AppShell />
+              </HistoryProvider>
             </ToastProvider>
           </FavouritesProvider>
         </CasinoProvider>

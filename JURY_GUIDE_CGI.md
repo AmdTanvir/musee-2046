@@ -20,16 +20,20 @@ le jury.
 4. Sur une carte d'exposition « souvenir du futur » qui s'efface, un bouton
    **« Miser 1 jeton pour restaurer »** apparaît — une alternative rapide à
    l'ouverture complète de la page.
-5. Allez sur **[URL_VERCEL]/#/roulette** — « La Roulette du Destin ». Cliquez sur
-   « 🎡 Tourner la roue » : la roue choisit une salle (en apparence au hasard, en
-   réalité guidée par une IA, voir ci-dessous) et lance une visite guidée de 3
-   expositions de cette salle. Dépliez « 🎙️ Pourquoi cette salle ? » pour voir
-   l'IA expliquer ses probabilités en direct.
-6. Depuis la Roulette, cliquez sur « Affrontez le croupier » pour rejoindre
+5. Allez sur **[URL_VERCEL]/#/roulette** — l'entrée du **Casino du Temps**, avec
+   ses trois tables (Roulette, Croupier, Historique). Cliquez sur « 🎡 Tourner la
+   roue » : la roue choisit une salle (en apparence au hasard, en réalité guidée
+   par une IA, voir ci-dessous) et lance une visite guidée de 3 expositions de
+   cette salle. Dépliez « 🎙️ Pourquoi cette salle ? » pour voir l'IA expliquer
+   ses probabilités en direct.
+6. Depuis le Casino, cliquez sur la table « Le Croupier » pour rejoindre
    **[URL_VERCEL]/#/croupier** — « Vrai ou Futur ? » : le croupier tire une carte
    et annonce un fait (vrai ou bluffé), vous misez 1 à 3 jetons sur « Il dit
    vrai » ou « Il bluffe », la carte se retourne (effet 3D) pour révéler la
    réponse.
+7. La table « Historique » (**[URL_VERCEL]/#/historique**) retrace vos tours de
+   roue et vos manches contre le croupier (nombre de parties, taux de victoire,
+   salle favorite) — gardé uniquement sur votre appareil.
 
 ## Mécanique casino choisie et valeur apportée
 
