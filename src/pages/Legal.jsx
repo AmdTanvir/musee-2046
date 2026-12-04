@@ -46,7 +46,7 @@ export default function Legal() {
       </p>
 
       <h2>Contact</h2>
-      <p>samuel.onum1@gmail.com et tanvir.002@gmail.com</p>
+      <p> amdtanvir.002@gmail.com et samuel.onum1@gmail.com</p>
     </section>
   )
 }
