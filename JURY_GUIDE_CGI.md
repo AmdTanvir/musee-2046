@@ -54,7 +54,8 @@ plus plutôt que de vous bloquer. C'est notre détournement principal du cliché
 ## Comment l'IA intervient
 
 Deux IA distinctes, toutes deux de vraies implémentations statistiques (pas de
-décor), plus une couche optionnelle de LLM :
+décor), tournant entièrement dans le navigateur — aucun appel à un service
+tiers, aucune clé d'API, aucune donnée qui sort de l'appareil du visiteur :
 
 1. **`src/casino/bandit.js`** — un *bandit manchot à plusieurs bras* (multi-armed
    bandit) avec échantillonnage de Thompson, implémenté à la main : chaque salle
@@ -69,13 +70,10 @@ décor), plus une couche optionnelle de LLM :
    réutilise le même échantillonneur Beta pour modéliser votre niveau par salle
    et par type d'exposition (réel/futur). Il choisit les cartes dans vos points
    faibles (`pickWeakestRoom`) et ajuste son taux de bluff selon votre maîtrise
-   (`getBluffRate`, borné à [15 %, 85 %] pour rester juste). 15 tests unitaires.
-3. **`api/croupier.js`** (optionnel) — si une clé `ANTHROPIC_API_KEY` est
-   configurée côté serveur, une fonction serverless Vercel demande à un petit
-   modèle Claude une réplique du croupier, selon le contexte de la manche. Le
-   site fonctionne à 100 % sans cette clé (et en `npm run dev`, qui ne sert pas
-   `/api`) : le croupier utilise alors ses répliques locales écrites à l'avance.
-4. **`src/search/query.js`** — un quatrième point de contact, plus discret : la
+   (`getBluffRate`, borné à [15 %, 85 %] pour rester juste). Ses répliques sont
+   toutes écrites à l'avance par l'équipe, dans ce même fichier — aucune
+   génération externe, aucune IA tierce. 15 tests unitaires.
+3. **`src/search/query.js`** — un troisième point de contact, plus discret : la
    palette de commandes (`Ctrl`/`Cmd`+`K`) comprend des requêtes en langage
    naturel comme « énergie après 2030 » ou « futur espace » (honnêtement, pas
    un LLM : un parseur de mots-clés et de dates, 15 tests unitaires), et

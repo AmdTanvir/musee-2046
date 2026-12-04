@@ -16,10 +16,10 @@ npm run lint # oxlint
 npm run report:glitch # regenerates docs/ANOMALIES.md from src/glitch/anomalies.js
 ```
 
-The optional Claude-powered croupier dialogue (see below) only runs on
-a real Vercel deployment with `ANTHROPIC_API_KEY` set — `npm run dev`
-doesn't serve `/api` routes at all, and the game works identically
-without it either way.
+No external API, no third-party AI service, no `api/` directory: every
+line of croupier dialogue is written by the team, and the only "AI" in
+this project is the hand-rolled statistical code in `src/casino/` —
+running entirely in the browser.
 
 ## Project layout
 
@@ -31,7 +31,6 @@ without it either way.
 | `src/components/ExhibitCard.jsx` | Exhibit card used in rooms, timeline, and the roulette's guided tour |
 | `src/memory.jsx` | The "fading memories" mechanic |
 | `src/casino/` | The Casino du Temps — see `JURY_GUIDE_CGI.md` for the full breakdown |
-| `api/croupier.js` | Optional Vercel serverless function: Claude-generated croupier lines |
 | `src/index.css` | All styles — design tokens at the top, themes right below |
 | `src/search/` | Local NL query parsing (`query.js`), fuzzy matching, the search index |
 | `src/favourites/` | Favourites + recently-viewed (localStorage, shared via context) |

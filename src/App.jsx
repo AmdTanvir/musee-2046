@@ -32,6 +32,7 @@ import AvatarPicker from './casino/components/AvatarPicker.jsx'
 import JackpotOverlay from './casino/components/JackpotOverlay.jsx'
 import { playJackpot } from './casino/sounds.js'
 import Tooltip from './components/Tooltip.jsx'
+import Icon from './components/Icon.jsx'
 import CommandPalette from './components/CommandPalette.jsx'
 import ShortcutsHelp from './components/ShortcutsHelp.jsx'
 import { useGlobalShortcuts } from './hooks/useGlobalShortcuts.js'
@@ -145,8 +146,8 @@ function AppShell() {
         <nav aria-label="Navigation principale" ref={navRef}>
           <NavLink to="/salles">Salles</NavLink>
           <NavLink to="/frise">Frise</NavLink>
-          <NavLink to="/roulette">🎡 Casino</NavLink>
-          <NavLink to="/memographe">🔬 Mémographe</NavLink>
+          <NavLink to="/roulette"><Icon name="roulette" size={16} /> Casino</NavLink>
+          <NavLink to="/memographe"><Icon name="lab" size={16} /> Mémographe</NavLink>
           {indicator && (
             <span
               className="nav-indicator"
@@ -185,7 +186,7 @@ function AppShell() {
             {casino.soundOn ? '🔊' : '🔇'} Sons
           </button>
           <Tooltip label="Ouvre une exposition choisie au hasard parmi toutes les salles">
-            <button onClick={goRandom}>🎲 Mise au hasard</button>
+            <button onClick={goRandom}><Icon name="dice" size={16} /> Mise au hasard</button>
           </Tooltip>
         </div>
       </header>

@@ -24,13 +24,12 @@ export default function Legal() {
         navigateur efface entièrement votre progression.
       </p>
       <p>
-        Une seule exception, optionnelle : si l'équipe a configuré une clé d'API Anthropic
-        côté serveur, le jeu « Vrai ou Futur ? » peut demander à un modèle Claude de générer
-        une réplique du croupier. Cette requête envoie uniquement le contexte de la manche
-        (le résultat, le titre de l'exposition, votre série de victoires) — jamais de donnée
-        personnelle, jamais votre identité ni votre appareil. Le jeu fonctionne entièrement
-        sans cette fonctionnalité : en son absence, le croupier utilise ses répliques
-        locales, écrites à l'avance.
+        Aucun service tiers n'est appelé par ce site : toutes les répliques du croupier dans
+        « Vrai ou Futur ? » sont écrites à l'avance par l'équipe, pas générées par une
+        intelligence artificielle externe. Seules les décisions du jeu lui-même (quelle salle
+        la roue favorise, quand le croupier bluffe) sont calculées par nos propres modèles
+        statistiques — détaillés dans <code>JURY_GUIDE_CGI.md</code> — qui tournent
+        entièrement dans votre navigateur, sans aucun appel réseau.
       </p>
 
       <p>

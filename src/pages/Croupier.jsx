@@ -6,39 +6,7 @@ import CroupierMascot from '../casino/components/CroupierMascot.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { playChipClink, playLose, playWin } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
-import { useToast } from '../toast/ToastContext.jsx'
 import { useHistory } from '../casino/HistoryContext.jsx'
-
-// Module-level, not component state: the "AI line unavailable" notice
-// should only ever appear once per session, even across remounts of
-// this page — otherwise, in the (common) case where no API key is
-// configured, every single round would toast the same non-news.
-let hasNotifiedAiFallback = false
-
-// Optional LLM layer: tries the Anthropic-backed /api/croupier route and
-// resolves to a line if it returns one, or null otherwise — for ANY
-// reason (no key configured server-side, network failure, the route
-// not existing at all under plain `npm run dev`, a timeout). The caller
-// already has a perfectly good local line showing before this is even
-// called, so null here just means "keep what's already on screen".
-async function fetchAiLine(context) {
-  try {
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 3500)
-    const response = await fetch('/api/croupier', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(context),
-      signal: controller.signal,
-    })
-    clearTimeout(timeoutId)
-    if (!response.ok) return null
-    const data = await response.json()
-    return data?.line || null
-  } catch {
-    return null
-  }
-}
 
 function drawCard(casino) {
   const visible = visibleExhibits(exhibits, casino.konamiUnlocked)
@@ -58,7 +26,6 @@ function drawCard(casino) {
 
 export default function Croupier() {
   const casino = useCasino()
-  const toast = useToast()
   const history = useHistory()
   const { chips, soundOn } = casino
   const [card, setCard] = useState(() => drawCard(casino))
@@ -92,21 +59,6 @@ export default function Croupier() {
       else playLose()
       if (outcome.gifted) setTimeout(playChipClink, 250)
     }
-
-    // Fire-and-forget: if a nicer AI line comes back in time, swap it
-    // in; otherwise the local line (already showing) just stays.
-    fetchAiLine({
-      outcomeKey: outcome.outcomeKey,
-      exhibitTitle: card.exhibit.title,
-      streak: outcome.streak,
-    }).then((aiLine) => {
-      if (aiLine) {
-        setResult((prev) => (prev ? { ...prev, line: aiLine } : prev))
-      } else if (!hasNotifiedAiFallback) {
-        hasNotifiedAiFallback = true
-        toast.info('Répliques locales du croupier (IA non disponible) — le jeu reste inchangé.')
-      }
-    })
   }
 
   const maxBet = Math.max(1, Math.min(3, chips))

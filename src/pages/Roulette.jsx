@@ -5,6 +5,7 @@ import exhibits from '../data/exhibits.json'
 import ExhibitCard from '../components/ExhibitCard.jsx'
 import CroupierMascot from '../casino/components/CroupierMascot.jsx'
 import Collapsible from '../components/Collapsible.jsx'
+import Icon from '../components/Icon.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { getObservationCount } from '../casino/bandit.js'
 import { playWheelTick } from '../casino/sounds.js'
@@ -149,17 +150,17 @@ export default function Roulette() {
 
       <nav className="casino-lobby" aria-label="Tables du Casino du Temps">
         <a href="#roue-du-destin" className="lobby-table card">
-          <span className="lobby-table-icon" aria-hidden="true">🎡</span>
+          <Icon name="roulette" className="lobby-table-icon" size={36} />
           <h2>La Roulette du Destin</h2>
           <p className="muted">Laissez la roue choisir votre prochaine salle.</p>
         </a>
         <Link to="/croupier" className="lobby-table card">
-          <span className="lobby-table-icon" aria-hidden="true">🃏</span>
+          <Icon name="cards" className="lobby-table-icon" size={36} />
           <h2>Le Croupier</h2>
           <p className="muted">« Vrai ou Futur ? » — un duel de mémoire.</p>
         </Link>
         <Link to="/historique" className="lobby-table card">
-          <span className="lobby-table-icon" aria-hidden="true">📜</span>
+          <Icon name="scroll" className="lobby-table-icon" size={36} />
           <h2>Historique</h2>
           <p className="muted">Vos tours de roue, vos manches, votre salle favorite.</p>
         </Link>

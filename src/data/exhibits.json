@@ -7,7 +7,7 @@
     "type": "real",
     "icon": "📱",
     "summary": "Un ordinateur dans la poche, piloté au doigt.",
-    "story": "En 2007, les téléphones à écran tactile multipoint se démocratisent. En quelques années, des milliards de personnes accèdent à Internet, aux cartes et au savoir depuis leur poche."
+    "story": "En 2007, un premier appareil réunit en un seul objet un téléphone, un lecteur de musique et un accès à Internet, le tout piloté du bout des doigts sur un écran capacitif multipoint, sans stylet ni clavier physique. L'idée n'était pas neuve, mais l'exécution, elle, change tout : l'interface devient si naturelle qu'on oublie qu'on manipule une machine. L'année suivante, une boutique d'applications ouvre la voie à des millions de développeurs, et le smartphone cesse d'être un simple téléphone pour devenir une plateforme à part entière. En quelques années à peine, des milliards de personnes à travers le monde accèdent depuis leur poche à des cartes, à des traductions instantanées, à l'intégralité du savoir humain — un changement d'échelle si rapide que la génération suivante aura du mal à imaginer qu'on ait pu vivre sans."
   },
   {
     "id": "crispr-2012",
@@ -17,7 +17,7 @@
     "type": "real",
     "icon": "🧬",
     "summary": "Des « ciseaux moléculaires » pour corriger l'ADN.",
-    "story": "En étudiant comment des bactéries se défendent contre les virus, des chercheuses ont découvert un outil capable de modifier l'ADN avec précision. Une découverte née de la curiosité pure."
+    "story": "Tout part d'une curiosité presque anodine : comment certaines bactéries se souviennent-elles des virus qui les ont déjà attaquées ? En étudiant ce mécanisme de défense immunitaire bactérien, deux chercheuses comprennent qu'il peut être détourné en un outil universel capable de couper l'ADN à un endroit précis, puis de le laisser se réparer — ou de le réécrire. La méthode, bien plus rapide et bien moins coûteuse que tout ce qui existait avant elle, se répand dans les laboratoires du monde entier en quelques années à peine, de l'agriculture à la recherche sur les maladies génétiques rares. Une découverte née de la curiosité pure, sans application immédiate en tête, qui deviendra pourtant l'un des outils les plus puissants jamais mis entre les mains de la biologie — et vaudra à ses autrices un prix Nobel."
   },
   {
     "id": "accord-paris-2015",
@@ -27,7 +27,7 @@
     "type": "real",
     "icon": "🌍",
     "summary": "Presque tous les pays s'accordent sur un objectif climatique commun.",
-    "story": "Lors de la COP21, les pays du monde entier s'engagent à limiter le réchauffement climatique. Une première étape d'une coopération mondiale."
+    "story": "Pendant deux semaines de décembre, des délégations venues de près de deux cents pays négocient, nuit après nuit, un texte que presque personne n'espérait voir aboutir : un accord contraignant pour limiter le réchauffement climatique bien en dessous de 2°C, avec l'ambition affichée de viser 1,5°C. Chaque pays s'engage selon ses propres moyens — une architecture volontairement souple, pensée pour survivre aux alternances politiques plutôt que pour imposer une règle unique impossible à tenir. L'accord entrera en vigueur moins d'un an plus tard, un rythme de ratification rarement vu pour un traité international. Il ne résout rien à lui seul, mais il fait, pour la première fois, consensus sur le diagnostic et sur la direction — une première étape dans une coopération mondiale qui reste, encore aujourd'hui, fragile et nécessaire."
   },
   {
     "id": "arnm-2020",
@@ -37,7 +37,7 @@
     "type": "real",
     "icon": "💉",
     "summary": "Des vaccins conçus en quelques jours, après des décennies de recherche.",
-    "story": "Longtemps ignorée, la recherche sur l'ARN messager permet en 2020 de développer des vaccins en un temps record face à une pandémie mondiale. On se souviendra de cette avancée comme du tournant qui sauvera des millions de vies."
+    "story": "Pendant des décennies, l'idée d'injecter de l'ARN messager pour apprendre au corps à fabriquer lui-même une protéine virale inoffensive est restée une piste de recherche marginale, mal financée, presque abandonnée à plusieurs reprises faute de résultats convaincants. Puis une pandémie mondiale force le monde entier à chercher une réponse en quelques mois là où un vaccin prenait auparavant des années à être mis au point. La technologie, enfin mature, permet de concevoir un candidat vaccin en quelques jours seulement après le séquençage du virus, puis de le produire à une échelle encore jamais atteinte. Longtemps ignorée, la recherche sur l'ARN messager permet ainsi en 2020 de développer des vaccins en un temps record face à une pandémie mondiale. On se souviendra de cette avancée comme du tournant qui sauvera des millions de vies."
   },
   {
     "id": "jwst-2021",
@@ -47,7 +47,7 @@
     "type": "real",
     "icon": "🔭",
     "summary": "Voir les premières galaxies de l'univers.",
-    "story": "Lancé fin 2021, ce télescope observe l'univers en infrarouge et nous montre des galaxies nées peu après le Big Bang."
+    "story": "Après plus de deux décennies de développement et de retards, un télescope spatial doté d'un miroir segmenté de 6,5 mètres s'envole depuis la Guyane, plié comme une origami pour tenir dans la coiffe de sa fusée, avant de se déployer entièrement une fois en route vers un point d'équilibre gravitationnel situé à 1,5 million de kilomètres de la Terre. Contrairement à son prédécesseur, il observe l'univers dans l'infrarouge — une longueur d'onde qui lui permet de voir à travers les nuages de poussière et de capter la lumière, étirée par l'expansion de l'univers, de galaxies nées à peine quelques centaines de millions d'années après le Big Bang. Lancé fin 2021, ce télescope observe l'univers en infrarouge et nous montre des galaxies nées peu après le Big Bang — repoussant, mois après mois, la limite de ce que l'humanité pensait pouvoir un jour observer."
   },
   {
     "id": "fusion-2022",
@@ -57,7 +57,7 @@
     "type": "real",
     "icon": "☀️",
     "summary": "Une réaction de fusion produit plus d'énergie qu'elle n'en reçoit.",
-    "story": "En 2022, des chercheurs obtiennent pour la première fois un gain net d'énergie dans une expérience de fusion par laser. L'énergie des étoiles devient un objectif réaliste."
+    "story": "Dans une installation grande comme un stade, près de deux cents faisceaux laser convergent en une fraction de seconde sur une capsule minuscule contenant un mélange d'isotopes d'hydrogène, la compressant et la chauffant jusqu'à déclencher une réaction de fusion. Pour la toute première fois, l'énergie produite par cette réaction dépasse l'énergie des lasers qui l'ont déclenchée — un gain net, longtemps considéré comme la limite infranchissable de la fusion inertielle par confinement laser. Le résultat reste loin, encore, d'une centrale électrique capable d'alimenter un réseau : l'énergie des lasers eux-mêmes, pour les produire, reste bien supérieure à ce qu'ils libèrent en retour. Mais la preuve de principe, elle, est désormais acquise. En 2022, des chercheurs obtiennent pour la première fois un gain net d'énergie dans une expérience de fusion par laser. L'énergie des étoiles devient, enfin, un objectif réaliste plutôt qu'une promesse sans fin."
   },
   {
     "id": "plastique-2031",
@@ -67,7 +67,7 @@
     "type": "future",
     "icon": "♻️",
     "summary": "Des enzymes qui transforment tout plastique en matière neuve.",
-    "story": "Souvenir du futur : en 2031, des usines utilisant des enzymes recyclent tous les plastiques à l'infini. Les océans commencent enfin à se vider de leurs déchets."
+    "story": "Souvenir du futur : en 2031, des usines entières fonctionnent désormais autour d'enzymes capables de digérer le plastique presque comme un estomac digère un repas, le décomposant jusqu'à ses briques moléculaires de base plutôt que de le broyer ou de le brûler. Ce qui en ressort n'est plus un plastique dégradé, de qualité inférieure comme avec le recyclage mécanique d'autrefois, mais une matière première aussi neuve que celle sortie du pétrole — recyclable à l'infini, sans perte de qualité d'un cycle à l'autre. Des bouteilles aux textiles en passant par l'emballage alimentaire, chaque filière adapte ses propres souches d'enzymes. Les plages qui autrefois charriaient des tonnes de déchets commencent, pour la première fois depuis des générations, à retrouver du sable propre — un renversement que presque personne, au tournant des années 2020, n'aurait cru possible de son vivant."
   },
   {
     "id": "batterie-2036",
@@ -77,7 +77,7 @@
     "type": "future",
     "icon": "🔋",
     "summary": "Stocker l'énergie avec du sel, partout et pour tous.",
-    "story": "Souvenir du futur : des batteries fabriquées à partir de sodium, abondant et bon marché, permettent à chaque village de stocker son énergie solaire."
+    "story": "Souvenir du futur : le sodium, extrait du sel de mer et présent partout sur Terre en quantités pratiquement inépuisables, remplace enfin le lithium dans l'immense majorité des batteries stationnaires — celles qui stockent, la nuit ou par temps couvert, l'énergie solaire captée le jour. Moins denses en énergie que leurs ancêtres au lithium, ces batteries au sodium compensent largement ce défaut par un coût de fabrication dérisoire et une absence quasi totale de dépendance à des métaux rares concentrés dans une poignée de pays. Des villages isolés, jusque-là condamnés aux groupes électrogènes, installent leurs propres micro-réseaux solaires associés à ces batteries et deviennent, du jour au lendemain, autonomes en électricité. Stocker l'énergie du soleil n'est plus un luxe réservé aux pays riches : c'est devenu, avec du sel et un peu d'ingéniosité, une évidence partout sur la planète."
   },
   {
     "id": "traducteur-2039",
@@ -87,7 +87,7 @@
     "type": "future",
     "icon": "🗣️",
     "summary": "Comprendre toutes les langues, même sans Internet.",
-    "story": "Souvenir du futur : un petit appareil sobre en énergie traduit en temps réel plus de 2 000 langues, y compris les langues rares, sans connexion."
+    "story": "Souvenir du futur : un petit boîtier, pas plus grand qu'une pièce de monnaie, traduit en temps réel plus de deux mille langues et dialectes — y compris des langues rares, parlées par quelques milliers de locuteurs seulement, que les premiers traducteurs automatiques du début du siècle ignoraient purement et simplement faute de données suffisantes pour les apprendre. Il fonctionne entièrement hors ligne, sans la moindre connexion à un serveur distant, et consomme si peu d'énergie qu'une charge solaire de quelques minutes suffit pour toute une journée de conversation. Dans les zones reculées sans réseau, dans les négociations sensibles où personne ne veut qu'une conversation transite par un serveur étranger, il devient un objet de confiance autant qu'un outil pratique. Pour la première fois, comprendre une langue qu'on n'a jamais apprise ne dépend plus de l'endroit où l'on se trouve, ni de la taille de la communauté qui la parle."
   },
   {
     "id": "base-lunaire-2044",
@@ -97,7 +97,7 @@
     "type": "future",
     "icon": "🌕",
     "summary": "Une équipe internationale vit sur la Lune toute l'année.",
-    "story": "Souvenir du futur : construite avec la régolithe lunaire et imprimée en 3D, la base accueille des scientifiques de tous les continents."
+    "story": "Souvenir du futur : construite en grande partie avec la régolithe lunaire elle-même, imprimée en couches successives par des robots arrivés des mois à l'avance, la première base lunaire permanente accueille toute l'année une équipe de scientifiques venus de tous les continents. L'eau glacée des cratères polaires, jamais touchée par le Soleil depuis des milliards d'années, fournit à la fois l'eau potable, l'oxygène à respirer et, une fois séparée en hydrogène, le carburant des véhicules qui explorent les environs. Les journées de quatorze jours terrestres, suivies de nuits tout aussi longues et glaciales, imposent un rythme de vie que personne sur Terre n'a jamais connu. Ce qui n'était, au début du siècle, qu'un rêve de science-fiction coûteux et fragile devient un établissement humain durable — le premier endroit, en dehors de la Terre, où l'on vit vraiment, et pas seulement où l'on passe."
   },
   {
     "id": "semaine-2041",
@@ -107,7 +107,7 @@
     "type": "future",
     "icon": "🤝",
     "summary": "Chaque citoyen consacre du temps aux projets de son quartier.",
-    "story": "Souvenir du futur : de nombreux pays adoptent une semaine par an dédiée aux biens communs : réparation, jardins partagés, aide aux voisins."
+    "story": "Souvenir du futur : chaque année, une semaine entière est mise de côté dans de nombreux pays pour que chacun consacre du temps, rémunéré comme n'importe quel autre, aux biens communs de son quartier — réparer un outil plutôt que le jeter, entretenir un jardin partagé, accompagner un voisin âgé, transmettre un savoir-faire à qui veut l'apprendre. L'idée, née de petites initiatives locales éparses, a fini par se généraliser à mesure que les communautés qui la pratiquaient déjà montraient, année après année, un tissu social étonnamment résistant aux crises économiques et aux tensions qui minaient ailleurs. Ce n'est contraignant pour personne, mais devenu, avec le temps, aussi naturel qu'un jour férié : une semaine où l'on redécouvre, collectivement, que l'entretien du commun est aussi un travail — et qu'il mérite d'être traité comme tel."
   },
   {
     "id": "convention-citoyenne-2019",
@@ -117,7 +117,7 @@
     "type": "real",
     "icon": "🗳️",
     "summary": "150 citoyens tirés au sort réinventent la décision publique.",
-    "story": "En France, 150 citoyennes et citoyens tirés au sort planchent pendant des mois sur des mesures climatiques, prouvant qu'une démocratie peut aussi se penser autrement qu'en votant tous les cinq ans."
+    "story": "Cent cinquante citoyennes et citoyens, tirés au sort pour représenter la diversité de la population française, se réunissent pendant plusieurs week-ends consécutifs pour une tâche inhabituelle : proposer des mesures concrètes afin de réduire les émissions de gaz à effet de serre du pays, dans un esprit de justice sociale. Accompagnés d'experts et de facilitateurs, sans élus ni lobbies dans la salle, ils débattent, votent, amendent — et produisent au final près de cent cinquante propositions, certaines techniques, d'autres profondément structurantes pour l'économie du pays. Toutes ne seront pas reprises telles quelles par la suite, et la déception sera réelle chez une partie des participants. Mais l'exercice lui-même, par son ampleur et sa méthode, devient une référence internationale pour qui s'interroge sur d'autres manières de décider que le seul vote tous les cinq ans — la preuve qu'une démocratie peut aussi apprendre à se penser autrement."
   },
   {
     "id": "revenu-base-2017",
@@ -127,7 +127,7 @@
     "type": "real",
     "icon": "💶",
     "summary": "Un pays teste un revenu inconditionnel pour repenser la sécurité sociale.",
-    "story": "La Finlande verse pendant deux ans un revenu de base à des milliers de chômeurs tirés au sort, sans aucune condition. Résultat : plus de bien-être, sans effet négatif sur l'emploi — un pavé dans la mare des idées reçues."
+    "story": "Pendant deux ans, deux mille personnes sans emploi, tirées au sort parmi les bénéficiaires d'allocations chômage, reçoivent chaque mois une somme fixe et inconditionnelle, qu'elles retrouvent un emploi ou non, sans aucune des démarches administratives habituelles. L'objectif n'est pas seulement économique : il s'agit de savoir si le fait de retirer la peur de perdre ses droits change réellement le comportement des gens face au travail. Les résultats surprennent presque tout le monde. Sur l'emploi, l'effet reste marginal — les bénéficiaires travaillent à peine plus de jours en moyenne que le groupe témoin resté sous le régime classique. Mais sur le bien-être, l'écart est net : moins de stress, moins de symptômes dépressifs, une vie perçue comme plus maîtrisable financièrement, et un soulagement net d'être enfin débarrassé de la lourdeur administrative. Résultat : plus de bien-être, sans effet négatif sur l'emploi — un pavé dans la mare des idées reçues sur ce qui motive vraiment à chercher du travail."
   },
   {
     "id": "semaine-4-jours-2032",
@@ -137,7 +137,7 @@
     "type": "future",
     "icon": "🕰️",
     "summary": "Le temps de travail recule, le bien-être progresse.",
-    "story": "Souvenir du futur : après des années d'expérimentations concluantes, et portée par la générosité déjà bien ancrée de la semaine des communs, la semaine de quatre jours devient la norme dans la majorité des pays industrialisés. Productivité stable, santé mentale en hausse : le mythe du « travailler plus » s'efface."
+    "story": "Souvenir du futur : après des années d'expérimentations concluantes, et portée par la générosité déjà bien ancrée de la semaine des communs, la semaine de quatre jours devient la norme dans la majorité des pays industrialisés. Les craintes initiales — productivité en berne, économie ralentie — ne se vérifient pas : les entreprises qui s'y essaient, secteur après secteur, rapportent une productivité stable, voire en légère hausse, portée par des salariés moins épuisés et davantage concentrés sur leurs heures de travail effectives. Le jour libéré profite d'abord aux proches, à la santé mentale, à l'engagement associatif et, pour beaucoup, à ces projets personnels longtemps repoussés faute de temps. Productivité stable, santé mentale en hausse : le mythe du « travailler plus » s'efface, remplacé par une conviction plus pragmatique — mieux organiser le temps de travail profite autant à l'économie qu'aux gens qui la font tourner."
   },
   {
     "id": "alphago-2016",
@@ -147,7 +147,7 @@
     "type": "real",
     "icon": "🤖",
     "summary": "Une intelligence artificielle bat le champion du monde de go.",
-    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en plus de 2500 ans de pratique."
+    "story": "Le jeu de go, avec son nombre de positions possibles dépassant largement celui des échecs, était considéré par beaucoup de chercheurs comme hors de portée des machines pour encore des décennies — trop intuitif, trop dépendant d'un sens du jeu que seul l'humain semblait capable de développer. Une intelligence artificielle, entraînée à la fois sur des parties de maîtres humains et par des millions de parties jouées contre elle-même, affronte pourtant l'un des meilleurs joueurs du monde sur cinq manches, et l'emporte quatre fois sur cinq. Lors de la deuxième partie, un coup à l'apparence absurde pour tout joueur expérimenté se révèle, quelques dizaines de coups plus tard, décisif — un instant où les commentateurs eux-mêmes peinent à comprendre ce qu'ils viennent de voir. Le monde découvre que l'apprentissage par renforcement peut inventer des stratégies qu'aucun humain n'avait imaginées en plus de 2500 ans de pratique du jeu."
   },
   {
     "id": "trou-noir-2019",
@@ -157,7 +157,7 @@
     "type": "real",
     "icon": "🕳️",
     "summary": "La première image d'un trou noir est révélée au monde.",
-    "story": "En combinant huit radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
+    "story": "Un trou noir n'émet, par définition, aucune lumière — ce qu'on peut espérer photographier, c'est l'ombre qu'il projette sur la matière incandescente qui l'entoure avant d'y disparaître. Pour y parvenir, une équipe internationale synchronise, grâce à des horloges atomiques d'une précision extrême, huit radiotélescopes répartis sur toute la planète, des Andes chiliennes au pôle Sud, afin de les faire fonctionner comme un seul instrument virtuel de la taille de la Terre entière. Les données collectées, plusieurs pétaoctets au total, sont si volumineuses qu'elles doivent être transportées physiquement par avion plutôt que par Internet, puis reconstituées pendant des mois par des algorithmes conçus spécialement pour l'occasion. Le résultat, dévoilé simultanément dans plusieurs capitales du monde, montre l'anneau de lumière déformé par la gravité d'un trou noir supermassif situé au cœur d'une galaxie voisine — une image que l'on croyait, quelques années plus tôt encore, à jamais impossible à obtenir."
   },
   {
     "id": "fusion-2035",
@@ -167,7 +167,7 @@
     "type": "future",
     "icon": "🔆",
     "summary": "La fusion nucléaire quitte enfin le laboratoire.",
-    "story": "Souvenir du futur : après un siècle de promesses, une centrale pilote à fusion fournit de l'électricité en continu au réseau, sans déchet de longue durée ni risque d'emballement. « Le soleil en bouteille » devient réalité."
+    "story": "Souvenir du futur : après un siècle de promesses et de projets expérimentaux qui ne dépassaient jamais quelques secondes de réaction stable, une centrale pilote à fusion parvient enfin à fournir de l'électricité en continu, jour après jour, directement au réseau électrique. Contrairement à la fission, elle ne produit aucun déchet radioactif de longue durée, et le moindre incident technique interrompt la réaction au lieu de l'emballer — un risque d'accident grave pratiquement éliminé par la physique du procédé lui-même plutôt que par de simples dispositifs de sécurité ajoutés après coup. Les scientifiques qui ont consacré leur carrière entière à ce projet, souvent moqués pour leur optimisme jugé excessif, voient enfin leur pari tenu. « Le soleil en bouteille », expression longtemps utilisée avec un brin d'ironie pour décrire cette ambition, devient, pour la première fois, une réalité industrielle plutôt qu'un slogan de laboratoire."
   },
   {
     "id": "recifs-coralliens-2038",
@@ -177,8 +177,7 @@
     "type": "future",
     "icon": "🐠",
     "summary": "Des coraux résistants à la chaleur redonnent vie aux océans.",
-    "story": "Souvenir du futur : des biologistes élèvent en laboratoire des souches de corail capables de supporter des eaux plus chaudes. Replantés à grande échelle, ils redonnent vie à des récifs que l'on croyait perdus. Chaque récif restauré est désormais suivi par une bouée connectée, jumeau numérique du récif réel.",
-    "interactive": "digital-twin"
+    "story": "Souvenir du futur : des biologistes sélectionnent et élèvent en laboratoire des souches de corail naturellement plus tolérantes aux eaux chaudes, en croisant des populations qui avaient déjà survécu à des vagues de chaleur marine extrêmes. Une fois replantées à grande échelle sur des structures sous-marines conçues pour accueillir leur croissance, ces colonies redonnent vie à des récifs que l'on croyait, quelques décennies plus tôt, condamnés à disparaître entièrement. Chaque récif restauré est désormais suivi par une bouée connectée, jumeau numérique du récif réel, qui transmet en continu température, acidité et signes de stress thermique — permettant d'intervenir avant qu'un nouvel épisode de blanchissement ne détruise des années d'efforts. Un travail patient, mené récif après récif, qui ne répare pas l'océan tout entier mais prouve, îlot par îlot, que la restauration reste possible quand on s'en donne les moyens."
   },
   {
     "id": "bio-impression-organes-2033",
@@ -188,7 +187,7 @@
     "type": "future",
     "icon": "🫀",
     "summary": "Imprimer un organe de rechange devient un acte médical courant.",
-    "story": "Souvenir du futur : la bio-impression 3D, longtemps cantonnée aux prototypes, permet désormais de produire des tissus et organes compatibles avec le patient à partir de ses propres cellules — les listes d'attente pour une greffe commencent à se vider."
+    "story": "Souvenir du futur : la bio-impression 3D, longtemps cantonnée à des prototypes fragiles qui ne survivaient que quelques heures hors du laboratoire, permet désormais de produire des tissus et des organes entiers à partir des propres cellules du patient — éliminant du même coup le risque de rejet qui obligeait auparavant à prendre des traitements immunosuppresseurs à vie. L'imprimante dépose, couche après couche, un échafaudage biocompatible dans lequel les cellules du patient se développent et s'organisent progressivement en tissu fonctionnel, un processus qui prend des semaines plutôt que des minutes mais qui ne dépend plus d'un donneur compatible. Les listes d'attente pour une greffe, qui ont coûté des vies entières à l'époque où la demande dépassait largement l'offre d'organes disponibles, commencent enfin à se vider — un acte autrefois exceptionnel devenu, pour de plus en plus de patients, un simple rendez-vous médical planifié à l'avance."
   },
   {
     "id": "konami-2046",
@@ -198,7 +197,7 @@
     "type": "future",
     "icon": "🕹️",
     "summary": "Un easter egg légendaire traverse le temps jusqu'ici.",
-    "story": "Souvenir du futur : en 1986, un développeur japonais glisse une suite de touches dans un jeu vidéo pour le rendre plus facile à tester. Quarante ans plus tard, on tape encore ↑↑↓↓←→←→BA pour le plaisir — y compris dans des musées qui n'existent pas encore.",
+    "story": "Souvenir du futur : en 1986, un développeur japonais, convaincu que son propre jeu allait être trop difficile pour les testeurs pressés, glisse discrètement une suite de touches dans le code pour s'octroyer tous les pouvoirs sans effort. La combinaison s'échappe du studio, se répand de joueur en joueur, de jeu en jeu, bien au-delà de son intention d'origine. Quarante ans plus tard, on tape encore ↑↑↓↓←→←→BA pour le plaisir — y compris, apparemment, dans des musées qui n'existent pas encore et qui n'ont, en toute rigueur, aucune raison de connaître cette suite de touches datant d'un siècle qu'ils sont censés avoir oublié depuis longtemps.",
     "secret": true
   }
 ]
