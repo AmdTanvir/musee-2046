@@ -167,8 +167,12 @@ a { color: var(--accent); }
 .site-header nav a {
   position: relative; color: var(--text); text-decoration: none;
   padding: .4rem .7rem; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: .4rem;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
+/* Shared icon set (Icon.jsx): align to text baseline, inherit colour. */
+.icon { flex-shrink: 0; vertical-align: -3px; }
+.lobby-table-icon.icon { width: 2.2em; height: 2.2em; }
 .site-header nav a:hover { background: var(--border); }
 .site-header nav a.active { background: var(--accent); color: var(--accent-contrast); }
 /* Slides under the active link (transform + width only); position/size
@@ -182,11 +186,12 @@ a { color: var(--accent); }
 .a11y-tools button, .btn {
   font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid var(--accent);
   background: transparent; color: var(--text); padding: .4rem .9rem;
+  display: inline-flex; align-items: center; gap: .4rem;
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .a11y-tools button[aria-pressed="true"], .btn {
   background: var(--accent); color: var(--accent-contrast); font-weight: 700;
-  text-decoration: none; display: inline-block;
+  text-decoration: none;
 }
 .btn.secondary { background: transparent; color: var(--text); }
 /* Press feedback: a quick scale-down, GPU-cheap (transform only). */
@@ -215,6 +220,16 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1.
 .modal-overlay {
   position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-start;
   justify-content: center; padding: 10vh 1rem 1rem; background: rgba(0, 0, 0, .5);
+}
+/* Shared "glass" surface — translucent + blurred, used for the command
+   palette/shortcuts dialog and extended to a few key content panels
+   (Mémographe cards, lobby tables, historique stats) for a consistent
+   premium feel instead of every panel being the same flat opaque card. */
+.glass, .card.lobby-table, .card.historique-stat, .memographe-page .card {
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 .modal {
   width: min(100%, 560px); background: color-mix(in srgb, var(--surface-2) 92%, transparent);
@@ -291,6 +306,17 @@ kbd {
   position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius);
 }
 .hero > :not(.galaxy) { position: relative; z-index: 1; }
+/* A cinematic entrance: each direct child of the hero fades/slides in
+   in sequence rather than appearing all at once. One keyframe, staggered
+   purely via animation-delay — no JS, no per-element state. */
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.hero > :not(.galaxy) { animation: hero-in .7s var(--ease) both; }
+.hero > :not(.galaxy):nth-child(2) { animation-delay: .05s; }
+.hero > :not(.galaxy):nth-child(3) { animation-delay: .15s; }
+.hero > :not(.galaxy):nth-child(4) { animation-delay: .3s; }
+.hero > :not(.galaxy):nth-child(5) { animation-delay: .42s; }
+.hero > :not(.galaxy):nth-child(6) { animation-delay: .54s; }
+.hero > :not(.galaxy):nth-child(7) { animation-delay: .64s; }
 .galaxy { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .app.high-contrast .galaxy { display: none; }
 .hero h1 { font-size: clamp(2em, 5vw, 3.2em); line-height: 1.15; margin: .3em 0; }
@@ -313,8 +339,10 @@ main:focus, main:focus-visible { outline: none; }
 
 /* Page-enter transition: a plain fade, keyed by route so it replays on
    every navigation (see the `key` prop on <Routes>/<main> in App.jsx). */
-@keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.page-enter { animation: page-enter var(--dur-slow) var(--ease) both; }
+/* A quiet "materialise" rather than a flat fade — a touch of scale makes
+   a route change read as deliberate rather than default-React-Router. */
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.page-enter { animation: page-enter var(--dur-slow) var(--ease) both; transform-origin: top center; }
 .card {
   position: relative;
   background: var(--surface); border-radius: var(--radius); padding: 1.3rem;
@@ -710,15 +738,15 @@ main:focus, main:focus-visible { outline: none; }
 .anomaly-feedback { color: var(--muted); font-style: italic; margin: 0; }
 
 /* ── Le Mémographe (Ctrl+Alt+Lab) ──────────────────────────────────── */
-.memographe-page .card { margin-top: 1.5rem; padding: 1.3rem 1.5rem; }
-.identity-list { display: grid; gap: .9rem; margin: .8rem 0; }
-.identity-list > div { display: grid; gap: .2rem; }
+.memographe-page .card { margin-top: var(--space-5); padding: var(--space-5) var(--space-5); }
+.identity-list { display: grid; gap: var(--space-4); margin: var(--space-3) 0; }
+.identity-list > div { display: grid; gap: var(--space-1); }
 .identity-list dt { font-weight: 700; color: var(--accent); }
 .identity-list dd { margin: 0; color: var(--muted); }
 .identity-list.telemetry { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); font-variant-numeric: tabular-nums; }
-.hardware-list { color: var(--muted); padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+.hardware-list { color: var(--muted); padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
 
-.memographe-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; justify-content: center; margin: 1rem 0; }
+.memographe-readout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); justify-content: center; margin: var(--space-4) 0; }
 .memographe-gauge { width: min(100%, 260px); height: auto; }
 .gauge-band { fill: none; }
 .gauge-band-normal { stroke: var(--ok); }
@@ -727,25 +755,25 @@ main:focus, main:focus-visible { outline: none; }
 .gauge-needle { stroke: var(--text); }
 .gauge-hub { fill: var(--text); }
 
-.memographe-value { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
-.memographe-number { font-size: 3em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-.memographe-status { font-size: 1.1em; font-weight: 700; }
+.memographe-value { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.memographe-number { font-size: var(--text-2xl); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.memographe-status { font-size: var(--text-lg); font-weight: 700; }
 
 .memographe-sparkline { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
 .sparkline-line { stroke: var(--future); stroke-width: 2; }
 .sparkline-threshold { stroke-dasharray: 4 4; stroke-width: 1; }
 .sparkline-threshold-vigilance { stroke: var(--accent); }
 .sparkline-threshold-alerte { stroke: var(--danger); }
-.memographe-caption { text-align: center; font-size: .85em; }
+.memographe-caption { text-align: center; font-size: var(--text-sm); }
 
-.memographe-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+.memographe-actions { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; margin-top: var(--space-4); }
 .memographe-alert-banner {
   background: color-mix(in srgb, var(--danger) 18%, var(--surface)); border: 1px solid var(--danger);
-  border-radius: var(--radius-sm); padding: .7rem 1rem; font-weight: 700; text-align: center;
+  border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); font-weight: 700; text-align: center;
 }
 
-.memographe-journal { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; max-height: 220px; overflow-y: auto; }
-.memographe-journal li { display: flex; gap: .7rem; font-size: .9em; }
+.memographe-journal { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); max-height: 220px; overflow-y: auto; }
+.memographe-journal li { display: flex; gap: var(--space-3); font-size: var(--text-sm); }
 .journal-time { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 
 /* A brief, single, non-repeating visual glitch (never a strobe) — an
@@ -763,24 +791,26 @@ main:focus, main:focus-visible { outline: none; }
 .glitch-flash .memographe-live { box-shadow: 0 0 0 2px var(--danger), var(--shadow-md); }
 @media (prefers-reduced-motion: reduce) {
   .glitch-flash { animation: none !important; }
+  .hero > :not(.galaxy) { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 /* ── Casino lobby (Roulette page header) ──────────────────────────────
    Three "tables" as a visual floor plan — not real spatial navigation,
    just enough framing to read as a place rather than a single widget. */
 .casino-lobby {
-  display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin: 1.5rem 0 2.5rem; text-decoration: none;
+  display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: var(--space-5) 0 var(--space-6); text-decoration: none;
 }
 .lobby-table {
-  display: flex; flex-direction: column; gap: .4rem; text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: inherit;
   text-align: center; align-items: center;
 }
-.lobby-table h2 { margin: 0; font-size: 1.1em; }
-.lobby-table-icon { font-size: 2.2em; }
+.lobby-table h2 { margin: 0; font-size: var(--text-lg); }
+.lobby-table-icon { color: var(--accent); }
 .lobby-table:hover, .lobby-table:focus-visible { border-color: var(--accent); }
+.lobby-table:hover .lobby-table-icon, .lobby-table:focus-visible .lobby-table-icon { color: var(--future); }
 
 /* ── Historique ────────────────────────────────────────────────────── */
-.historique-stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1.5rem 0; }
-.historique-stat { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; }
-.historique-stat-value { font-size: 2em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.historique-stats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: var(--space-5) 0; }
+.historique-stat { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); text-align: center; }
+.historique-stat-value { font-size: var(--text-2xl); font-weight: 800; font-variant-numeric: tabular-nums; }
