@@ -1,8 +1,18 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import rooms from '../data/rooms.json'
 import exhibits from '../data/exhibits.json'
 import CroupierMascot from '../casino/components/CroupierMascot.jsx'
+import { useCasino } from '../casino/CasinoContext.jsx'
+
+// Occasional in-character breadcrumbs towards the Carnet de l'enquêteur
+// — never the same line every time, and never a flat statement that
+// something is wrong (the mascot only ever "doubts", it never confirms).
+const DOUBT_LINES = [
+  'J\'ai un doute… tout ce que je vous ai raconté n\'est peut-être pas tout à fait exact.',
+  'Ma mémoire flanche parfois. Si quelque chose ici vous semble bizarre, vous avez peut-être raison.',
+  'Entre nous : je ne suis plus sûr de tout ce que dit ce musée.',
+]
 
 // Frugal AI Challenge: a "guide" with zero network calls, zero model
 // weights, zero external dependency — just keyword matching against data
@@ -40,6 +50,14 @@ export default function MuseumGuide() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState(null)
   const inputId = useId()
+  const casino = useCasino()
+  // Decided once per mount (not re-rolled on every open/close toggle),
+  // so the line doesn't visibly change mid-conversation.
+  const doubtLine = useMemo(
+    () => (Math.random() < 0.4 ? DOUBT_LINES[Math.floor(Math.random() * DOUBT_LINES.length)] : null),
+    [],
+  )
+  const carnetReady = (casino?.openedExhibitsCount ?? 0) >= 3
 
   const ask = (e) => {
     e.preventDefault()
@@ -60,9 +78,16 @@ export default function MuseumGuide() {
       {open && (
         <div id="guide-panel" className="guide-panel" role="region" aria-label="Guide du musée">
           <p className="muted">
-            Guide local, sans IA en ligne ni traçage : posez une question sur une salle,
-            une année ou un mot-clé (ex. « climat », « 2020 », « corail »).
+            Bienvenue ! Je veille sur nos 7 salles — posez-moi une question sur une salle,
+            une année ou un mot-clé (ex. « climat », « 2020 », « corail »), ou tentez votre
+            chance du côté de la <Link to="/salle/salle-7">Salle 7</Link>.
           </p>
+          {doubtLine && <p className="guide-doubt">🎙️ {doubtLine}</p>}
+          {carnetReady && (
+            <p className="guide-doubt">
+              🎙️ Vous observez attentivement… un <Link to="/carnet">carnet d'enquête</Link> pourrait vous intéresser.
+            </p>
+          )}
           <form onSubmit={ask} className="guide-form">
             <label htmlFor={inputId} className="sr-only">Votre question</label>
             <input

@@ -348,6 +348,12 @@ main:focus, main:focus-visible { outline: none; }
 .card.future:hover, .card.future:focus-within { filter: none; opacity: 1; }
 .fading-note { font-style: italic; color: var(--future); font-size: .9em; }
 
+/* Bug dans la matrice: one real exhibit appears blurred as if fading,
+   even though it isn't — reuses the same --fade-driven formula as the
+   real mechanic above (cosmetic only, independent of .future). */
+.card.glitch-blur { filter: blur(calc(var(--fade) * 3px)) grayscale(var(--fade)); opacity: calc(1 - var(--fade) * .5); }
+.card.glitch-blur:hover, .card.glitch-blur:focus-within { filter: none; opacity: 1; }
+
 .section-heading { margin-top: 2.5rem; }
 .empty-state {
   color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius);
@@ -418,6 +424,7 @@ main:focus, main:focus-visible { outline: none; }
 }
 .guide-results { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-direction: column; gap: .4rem; }
 .guide-results a { text-decoration: none; }
+.guide-doubt { font-style: italic; color: var(--muted); font-size: .9em; }
 
 /* ── Escape room ────────────────────────────────────────────────────── */
 .escape-room { max-width: 60ch; }
@@ -683,6 +690,24 @@ main:focus, main:focus-visible { outline: none; }
   .page-enter { animation: none !important; }
   .modal { animation: none !important; }
 }
+
+/* ── Carnet de l'enquêteur ─────────────────────────────────────────── */
+.footer-clock { font-variant-numeric: tabular-nums; }
+.carnet-progress { font-weight: 700; font-size: 1.1em; }
+.carnet-complete {
+  background: color-mix(in srgb, var(--ok) 15%, var(--surface)); border: 1px solid var(--ok);
+  border-radius: var(--radius); padding: 1rem; font-weight: 600;
+}
+.anomaly-grid { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.anomaly-card { display: flex; flex-direction: column; gap: .7rem; }
+.anomaly-found { border-color: var(--ok); }
+.anomaly-hint { color: var(--muted); font-style: italic; margin: 0; }
+.anomaly-hint-tier2 { color: var(--future); }
+.anomaly-solved { color: var(--ok); font-weight: 700; margin: 0; }
+.anomaly-quiz fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .4rem; }
+.anomaly-option { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
+.anomaly-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.anomaly-feedback { color: var(--muted); font-style: italic; margin: 0; }
 
 /* ── Le Mémographe (Ctrl+Alt+Lab) ──────────────────────────────────── */
 .memographe-page .card { margin-top: 1.5rem; padding: 1.3rem 1.5rem; }

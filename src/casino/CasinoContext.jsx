@@ -145,6 +145,12 @@ export function CasinoProvider({ children }) {
     return isNew
   }
 
+  // Used by the carnet de l'enquêteur to reward a correctly-answered
+  // card. Kept generic (not "carnet-specific") in case another feature
+  // ever needs to grant chips the same honest way — always additive,
+  // never real money, same as every other chip-earning path here.
+  const earnChips = (amount) => setState((s) => ({ ...s, chips: s.chips + amount }))
+
   // ── Chips: spending ──────────────────────────────────────────────────
   // "Miser 1 jeton pour restaurer": spend a chip, then defer to the
   // existing fading-memory mechanic to actually restore it.
@@ -227,6 +233,10 @@ export function CasinoProvider({ children }) {
     likeExhibit,
     restoreMemory,
     canRestore: state.chips >= 1,
+    earnChips,
+    // Read-only: how many distinct exhibits have been opened so far —
+    // used by the carnet de l'enquêteur to know when to reveal itself.
+    openedExhibitsCount: state.openedExhibits.length,
 
     bandit: state.bandit,
     spinWheel,

@@ -7,6 +7,7 @@ import DigitalTwin from '../components/DigitalTwin.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { useFavourites } from '../favourites/FavouritesContext.jsx'
 import { useToast } from '../toast/ToastContext.jsx'
+import { AUDIO_MISMATCH } from '../glitch/anomalies.js'
 
 const DWELL_REWARD_MS = 15000
 
@@ -48,7 +49,11 @@ export default function Exhibit() {
   // Text-to-speech for the audio-guide (built into the browser, no library needed).
   const speak = () => {
     window.speechSynthesis.cancel()
-    const u = new SpeechSynthesisUtterance(`${exhibit.title}. ${exhibit.year}. ${exhibit.story}`)
+    // Bug dans la matrice: for one exhibit, the spoken year deliberately
+    // differs from the one printed on screen (src/glitch/anomalies.js
+    // is the single source of truth for which exhibit and which year).
+    const spokenYear = exhibit.id === AUDIO_MISMATCH.exhibitId ? AUDIO_MISMATCH.spokenYear : exhibit.year
+    const u = new SpeechSynthesisUtterance(`${exhibit.title}. ${spokenYear}. ${exhibit.story}`)
     u.lang = 'fr-FR'
     window.speechSynthesis.speak(u)
     if (casino.registerAudioGuideListened(exhibit.id)) {
