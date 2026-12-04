@@ -7,10 +7,9 @@ built for the **Litha Coffee Loading** défi at Nuit de l'Info 2026
 Framework-agnostic, zero runtime dependencies, works via a plain
 `<script>` tag or as an ES module / CommonJS import.
 
-**Live demo:** `<your deployed site>/litha-coffee-loader/` — the demo page
-ships in this repo's `public/litha-coffee-loader/`, so it goes live
-automatically wherever the main site deploys. Fill in the exact URL here
-before submitting.
+**Live demo:** https://musee-2046-nine.vercel.app/litha-coffee-loader/ — the
+demo page ships in this repo's `public/litha-coffee-loader/`, so it goes live
+automatically wherever the main site deploys.
 
 ## Install
 

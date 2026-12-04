@@ -58,9 +58,9 @@ personnalisables. Démo en ligne : `public/litha-coffee-loader/` (servie
 automatiquement par le déploiement du site principal).
 
 Reste à faire par l'équipe (nécessite vos accès, pas quelque chose que
-je peux faire) : `npm publish` depuis ce dossier (login npm requis), la
-vidéo de démonstration de 60s, et renseigner l'URL de démo réellement
-déployée dans le README du package.
+je peux faire) : `npm publish` depuis ce dossier (login npm requis) et
+la vidéo de démonstration de 60s. L'URL de démo (déjà en ligne) est
+renseignée dans le README du package.
 
 Le petit écran « Le musée se matérialise… » (`src/components/MemoryLoader.jsx`)
 reste dans le site principal comme à-côté sympa, mais ne prétend plus
@@ -82,11 +82,24 @@ surveillance simulée (température, pH, santé du corail) avec alerte en
 cas de stress thermique.
 → `src/lab/`, `src/pages/Memographe.jsx` · `src/components/DigitalTwin.jsx`
 
-### All in sur l'expérience utilisateur (mécanique façon casino)
-« 🎰 Hasard temporel » sur la page d'accueil : une roulette qui défile
-à vitesse décroissante parmi les expositions avant de s'arrêter sur l'une
-d'elles et de l'ouvrir. Aucun enjeu réel, purement ludique.
-→ `src/components/TimeRoulette.jsx`
+### All in sur l'expérience utilisateur (défi CGI « Casino »)
+**Le Casino du Temps** (`/#/roulette`) : une roulette pondérée par un bandit
+manchot à bras multiples (Thompson Sampling, implémenté à la main, 19 tests)
+qui apprend vos goûts et choisit la salle de la visite guidée, et un croupier
+adaptatif (`src/casino/croupier.js`, 15 tests) qui joue « Vrai ou Futur ? »
+contre vous en ciblant vos points faibles et en ajustant son taux de bluff à
+votre niveau. Monnaie interne uniquement (jeton de mémoire), aucun enjeu réel.
+Panneau « Pourquoi cette salle ? » explicable, table « Historique » des tours
+de roue et manches. Détail complet, mécanique de bluff, et liste des
+références bonus (404 thématique, Konami code, Mode Tapis vert, etc.) :
+voir `JURY_GUIDE_CGI.md`.
+→ `src/casino/`, `src/pages/Roulette.jsx`, `src/pages/Croupier.jsx`,
+`src/pages/Historique.jsx`
+
+La page d'accueil et le 404 gardent en plus un petit bonus plus modeste,
+« 🎰 Hasard temporel » (`src/components/TimeRoulette.jsx`) — une roulette qui
+défile et ouvre une exposition au hasard — mais ce n'est pas la soumission
+principale de ce défi.
 
 ### Bug dans la matrice
 Huit anomalies volontaires (information affichée, narratif, visuel,

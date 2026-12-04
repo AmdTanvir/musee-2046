@@ -10,28 +10,28 @@ des Réussites de l'Humanité 2006–2046**.
 Tout est accessible directement depuis le site, aucune installation nécessaire pour
 le jury.
 
-1. Ouvrez le site : **[URL_VERCEL]**
+1. Ouvrez le site : **https://musee-2046-nine.vercel.app**
 2. Un compteur de **jetons de mémoire** 🪙 apparaît en permanence dans l'en-tête
    (vous commencez avec 10 jetons). Juste à côté, choisissez votre avatar (♠ ♥ ♦ ♣).
-3. Parcourez le musée normalement (**[URL_VERCEL]/#/salles**) : ouvrir une
+3. Parcourez le musée normalement (**https://musee-2046-nine.vercel.app/#/salles**) : ouvrir une
    exposition pour la première fois rapporte +1 jeton ; écouter l'audioguide
    rapporte +1 jeton (une seule fois par exposition) ; cliquer sur « J'ai aimé »
    renforce l'IA (voir plus bas).
 4. Sur une carte d'exposition « souvenir du futur » qui s'efface, un bouton
    **« Miser 1 jeton pour restaurer »** apparaît — une alternative rapide à
    l'ouverture complète de la page.
-5. Allez sur **[URL_VERCEL]/#/roulette** — l'entrée du **Casino du Temps**, avec
+5. Allez sur **https://musee-2046-nine.vercel.app/#/roulette** — l'entrée du **Casino du Temps**, avec
    ses trois tables (Roulette, Croupier, Historique). Cliquez sur « 🎡 Tourner la
    roue » : la roue choisit une salle (en apparence au hasard, en réalité guidée
    par une IA, voir ci-dessous) et lance une visite guidée de 3 expositions de
    cette salle. Dépliez « 🎙️ Pourquoi cette salle ? » pour voir l'IA expliquer
    ses probabilités en direct.
 6. Depuis le Casino, cliquez sur la table « Le Croupier » pour rejoindre
-   **[URL_VERCEL]/#/croupier** — « Vrai ou Futur ? » : le croupier tire une carte
+   **https://musee-2046-nine.vercel.app/#/croupier** — « Vrai ou Futur ? » : le croupier tire une carte
    et annonce un fait (vrai ou bluffé), vous misez 1 à 3 jetons sur « Il dit
    vrai » ou « Il bluffe », la carte se retourne (effet 3D) pour révéler la
    réponse.
-7. La table « Historique » (**[URL_VERCEL]/#/historique**) retrace vos tours de
+7. La table « Historique » (**https://musee-2046-nine.vercel.app/#/historique**) retrace vos tours de
    roue et vos manches contre le croupier (nombre de parties, taux de victoire,
    salle favorite) — gardé uniquement sur votre appareil.
 
@@ -85,7 +85,7 @@ tiers, aucune clé d'API, aucune donnée qui sort de l'appareil du visiteur :
 ## Liste complète des références Casino bonus
 
 1. **404 personnalisée** — allez sur une URL inexistante (ex.
-   **[URL_VERCEL]/#/n-importe-quoi**) : « Rien ne va plus… cette salle n'existe
+   **https://musee-2046-nine.vercel.app/#/n-importe-quoi**) : « Rien ne va plus… cette salle n'existe
    pas », avec une mini-roue qui vous envoie vers une vraie exposition.
    (`src/pages/NotFound.jsx`)
 2. **Code Konami** — tapez ↑ ↑ ↓ ↓ ← → ← → B A n'importe où sur le site (clavier
@@ -117,6 +117,6 @@ npm run build
 npx oxlint src  # et npx oxlint api
 ```
 
-Site en ligne : **[URL_VERCEL]**
+Site en ligne : **https://musee-2046-nine.vercel.app**
 
 Merci pour votre lecture, et bonne chance à toutes les équipes !
