@@ -67,12 +67,20 @@ reste dans le site principal comme à-côté sympa, mais ne prétend plus
 répondre à ce défi — gardé par honnêteté historique, pas par confusion.
 
 ### Ctrl+Alt+Lab (objet connecté & jumeau numérique)
-L'exposition « La renaissance des récifs coralliens » (2038) intègre un
-jumeau numérique en direct : une bouée de surveillance simulée affiche
-température, pH et santé du corail qui évoluent en temps réel, avec une
-alerte déclenchée en cas de stress thermique — données simulées mais
-logique réaliste (marche aléatoire + relation stress/température).
-→ `src/components/DigitalTwin.jsx`
+Soumission principale : **Le Mémographe** (`/#/memographe`), un capteur
+imaginé mesurant l'« indice d'oubli » collectif du musée — fiche
+d'identité complète, matériel prévu clairement marqué comme fictif,
+simulation crédible (cycle + bruit à retour à la moyenne + pics qui se
+dissipent, `src/lab/signal.js`, 13 tests unitaires), seuils avec
+hystérésis, jauge et courbe SVG en direct, bannière d'alerte, et une
+réaction automatique (restauration du souvenir du futur le plus
+menacé). Voir `JURY_GUIDE_LAB.md` pour le détail.
+
+Une première version, plus modeste, existe toujours dans l'exposition
+« La renaissance des récifs coralliens » (2038) : une bouée de
+surveillance simulée (température, pH, santé du corail) avec alerte en
+cas de stress thermique.
+→ `src/lab/`, `src/pages/Memographe.jsx` · `src/components/DigitalTwin.jsx`
 
 ### All in sur l'expérience utilisateur (mécanique façon casino)
 « 🎰 Hasard temporel » sur la page d'accueil : une roulette qui défile
@@ -81,11 +89,16 @@ d'elles et de l'ouvrir. Aucun enjeu réel, purement ludique.
 → `src/components/TimeRoulette.jsx`
 
 ### Bug dans la matrice
-Trois incohérences volontaires glissées dans le contenu réel (pas dans le
-mécanisme de jeu), documentées séparément pour ne jamais être corrigées
-par erreur — et qui prolongent la fiction du narrateur à la mémoire
-défaillante.
-→ `BUGS_INTENTIONNELS.md`
+Huit anomalies volontaires (information affichée, narratif, visuel,
+comportemental, audio), toutes glissées dans le contenu et la
+présentation — jamais dans les données qui pilotent le jeu (bandit,
+croupier, tri de la frise). Registre unique testé
+(`src/glitch/anomalies.js`, 7 tests d'intégrité), document explicatif
+généré automatiquement (`npm run report:glitch` → `docs/ANOMALIES.md`,
+à consulter après évaluation), et un Carnet de l'enquêteur caché
+(`/#/carnet`) avec indices à deux paliers et petit quiz pour confirmer
+chaque observation.
+→ `src/glitch/`, `docs/ANOMALIES.md` · ancienne version : `BUGS_INTENTIONNELS.md`
 
 ### Frugal AI Challenge 2026
 « 🧭 Guide du musée », disponible sur toutes les pages : répond aux

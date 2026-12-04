@@ -4,6 +4,7 @@ import { MemoryProvider } from './memory.jsx'
 import MemoryLoader from './components/MemoryLoader.jsx'
 import Starfield from './components/Starfield.jsx'
 import EcoBadge from './components/EcoBadge.jsx'
+import FooterClock from './glitch/components/FooterClock.jsx'
 import MuseumGuide from './components/MuseumGuide.jsx'
 import Home from './pages/Home.jsx'
 import Rooms from './pages/Rooms.jsx'
@@ -14,6 +15,8 @@ import Legal from './pages/Legal.jsx'
 import Escape from './pages/Escape.jsx'
 import Roulette from './pages/Roulette.jsx'
 import Croupier from './pages/Croupier.jsx'
+import Memographe from './pages/Memographe.jsx'
+import Carnet from './pages/Carnet.jsx'
 import NotFound from './pages/NotFound.jsx'
 import exhibits from './data/exhibits.json'
 import { CasinoProvider, useCasino } from './casino/CasinoContext.jsx'
@@ -141,6 +144,7 @@ function AppShell() {
           <NavLink to="/salles">Salles</NavLink>
           <NavLink to="/frise">Frise</NavLink>
           <NavLink to="/roulette">🎡 Casino</NavLink>
+          <NavLink to="/memographe">🔬 Mémographe</NavLink>
           {indicator && (
             <span
               className="nav-indicator"
@@ -200,6 +204,10 @@ function AppShell() {
               <Route path="/salle-secrete" element={<Escape />} />
               <Route path="/roulette" element={<Roulette />} />
               <Route path="/croupier" element={<Croupier />} />
+              <Route path="/memographe" element={<Memographe />} />
+              {/* Deliberately not in <nav> — reached via the Guide du musée's
+                  breadcrumb (after 3 exhibits opened) or a direct URL. */}
+              <Route path="/carnet" element={<Carnet />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
@@ -209,7 +217,8 @@ function AppShell() {
       <footer className="site-footer">
         <p>
           Nuit de l'Info 2026 · <NavLink to="/mentions-legales">Mentions légales</NavLink> ·
-          Aucun cookie de suivi · <NavLink to="/salle-secrete" title="Salle sécurisée">🔒</NavLink>
+          Aucun cookie de suivi · <NavLink to="/salle-secrete" title="Salle sécurisée">🔒</NavLink> ·{' '}
+          <FooterClock />
         </p>
         <EcoBadge />
       </footer>

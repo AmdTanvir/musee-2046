@@ -4,13 +4,22 @@ import { useMemory } from '../memory.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { useFavourites } from '../favourites/FavouritesContext.jsx'
 import { useToast } from '../toast/ToastContext.jsx'
+import { BLURRED_EXHIBIT_ID } from '../glitch/anomalies.js'
+
+// "Un bug dans la matrice" — one real exhibit (never a future one) is
+// shown permanently blurred, as if it were itself fading, even though
+// the real fading mechanic (memory.jsx) never touches real exhibits.
+// This is purely cosmetic: it reuses the same --fade CSS variable the
+// real mechanic already uses, but memory.jsx itself is never modified.
+const MYSTERY_BLUR_AMOUNT = 0.6
 
 export default function ExhibitCard({ exhibit, style }) {
   const { fadeOf } = useMemory()
   const casino = useCasino()
   const favourites = useFavourites()
   const toast = useToast()
-  const fade = fadeOf(exhibit)
+  const isMysteryBlurred = exhibit.id === BLURRED_EXHIBIT_ID
+  const fade = isMysteryBlurred ? MYSTERY_BLUR_AMOUNT : fadeOf(exhibit)
   // fadeOf() already returns 0 for a restored exhibit (see memory.jsx),
   // so checking fade alone correctly stops showing this once restored.
   const isFading = exhibit.type === 'future' && fade > 0.5
@@ -29,7 +38,7 @@ export default function ExhibitCard({ exhibit, style }) {
 
   return (
     <article
-      className={`card ${exhibit.type}${tilt ? ' tilting' : ''}`}
+      className={`card ${exhibit.type}${tilt ? ' tilting' : ''}${isMysteryBlurred ? ' glitch-blur' : ''}`}
       style={{ ...style, '--fade': fade, '--rx': tilt?.rx, '--ry': tilt?.ry }}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setTilt(null)}

@@ -5,6 +5,7 @@ import ExhibitCard from '../components/ExhibitCard.jsx'
 import { useCasino } from '../casino/CasinoContext.jsx'
 import { visibleExhibits } from '../casino/secretExhibits.js'
 import { useReveal } from '../hooks/useReveal.js'
+import NotFound from './NotFound.jsx'
 
 export default function Room() {
   const { roomId } = useParams()
@@ -12,6 +13,10 @@ export default function Room() {
   const room = rooms.find((r) => r.id === roomId)
   const [gridRef, visible] = useReveal()
 
+  // "Salle 7" is the Guide du musée's deliberately broken link (see
+  // src/glitch/anomalies.js, id: salle-sept) — it gets the themed
+  // special-case 404, not the plain "Salle introuvable" fallback below.
+  if (roomId === 'salle-7') return <NotFound />
   if (!room) return <p>Salle introuvable. <Link to="/salles">Retour aux salles</Link></p>
 
   const items = visibleExhibits(exhibits, konamiUnlocked)

@@ -37,7 +37,7 @@
     "type": "real",
     "icon": "💉",
     "summary": "Des vaccins conçus en quelques jours, après des décennies de recherche.",
-    "story": "Longtemps ignorée, la recherche sur l'ARN messager permet en 2020 de développer des vaccins en un temps record face à une pandémie mondiale."
+    "story": "Longtemps ignorée, la recherche sur l'ARN messager permet en 2020 de développer des vaccins en un temps record face à une pandémie mondiale. On se souviendra de cette avancée comme du tournant qui sauvera des millions de vies."
   },
   {
     "id": "jwst-2021",
@@ -137,7 +137,7 @@
     "type": "future",
     "icon": "🕰️",
     "summary": "Le temps de travail recule, le bien-être progresse.",
-    "story": "Souvenir du futur : après des années d'expérimentations concluantes, la semaine de quatre jours devient la norme dans la majorité des pays industrialisés. Productivité stable, santé mentale en hausse : le mythe du « travailler plus » s'efface."
+    "story": "Souvenir du futur : après des années d'expérimentations concluantes, et portée par la générosité déjà bien ancrée de la semaine des communs, la semaine de quatre jours devient la norme dans la majorité des pays industrialisés. Productivité stable, santé mentale en hausse : le mythe du « travailler plus » s'efface."
   },
   {
     "id": "alphago-2016",
@@ -147,7 +147,7 @@
     "type": "real",
     "icon": "🤖",
     "summary": "Une intelligence artificielle bat le champion du monde de go.",
-    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en 5000 ans de pratique."
+    "story": "Le jeu de go, réputé trop intuitif pour les machines, tombe face à AlphaGo. Le monde découvre que l'apprentissage par renforcement peut inventer des coups qu'aucun humain n'avait imaginés en plus de 2500 ans de pratique."
   },
   {
     "id": "trou-noir-2019",
@@ -157,7 +157,7 @@
     "type": "real",
     "icon": "🕳️",
     "summary": "La première image d'un trou noir est révélée au monde.",
-    "story": "En combinant trois radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
+    "story": "En combinant huit radiotélescopes répartis sur toute la planète, une équipe internationale capture l'ombre d'un trou noir supermassif — une image que l'on croyait à jamais impossible à obtenir."
   },
   {
     "id": "fusion-2035",
