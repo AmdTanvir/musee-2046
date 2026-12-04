@@ -5,7 +5,7 @@ export default function Legal() {
       <h1>Mentions légales & confidentialité</h1>
 
       <h2>Éditeur</h2>
-      <p>Site réalisé par l'équipe [NOM DE L'ÉQUIPE] lors de la Nuit de l'Info 2026.</p>
+      <p>Site réalisé par l'équipe Les derniers sont les meilleurs lors de la Nuit de l'Info 2026.</p>
 
       <h2>Hébergement</h2>
       <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
@@ -46,7 +46,7 @@ export default function Legal() {
       </p>
 
       <h2>Contact</h2>
-      <p>[email de l'équipe]</p>
+      <p>samuel.onum1@gmail.com et tanvir.002@gmail.com</p>
     </section>
   )
 }
