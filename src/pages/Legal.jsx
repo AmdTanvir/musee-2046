@@ -34,9 +34,10 @@ export default function Legal() {
       </p>
 
       <p>
-        Vos favoris (♥) et votre historique de consultation récente suivent le même principe :
-        stockés uniquement dans le <code>localStorage</code> de votre appareil, jamais envoyés
-        à un serveur. Ils ne servent qu'à vous — personne d'autre ne peut les voir.
+        Vos favoris (♥), votre historique de consultation récente et votre historique du
+        Casino du Temps (<code>/#/historique</code>) suivent le même principe : stockés
+        uniquement dans le <code>localStorage</code> de votre appareil, jamais envoyés à un
+        serveur. Ils ne servent qu'à vous — personne d'autre ne peut les voir.
       </p>
       <p>
         Le Mémographe (<code>/#/memographe</code>) est une simulation entièrement locale : aucun

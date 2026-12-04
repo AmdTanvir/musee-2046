@@ -7,6 +7,7 @@ import { useCasino } from '../casino/CasinoContext.jsx'
 import { playChipClink, playLose, playWin } from '../casino/sounds.js'
 import { visibleExhibits } from '../casino/secretExhibits.js'
 import { useToast } from '../toast/ToastContext.jsx'
+import { useHistory } from '../casino/HistoryContext.jsx'
 
 // Module-level, not component state: the "AI line unavailable" notice
 // should only ever appear once per session, even across remounts of
@@ -58,6 +59,7 @@ function drawCard(casino) {
 export default function Croupier() {
   const casino = useCasino()
   const toast = useToast()
+  const history = useHistory()
   const { chips, soundOn } = casino
   const [card, setCard] = useState(() => drawCard(casino))
   const [bet, setBet] = useState(1)
@@ -84,6 +86,7 @@ export default function Croupier() {
     })
     setResult(outcome)
     setFlipped(true)
+    history?.record({ type: 'round', roomId: card.roomId, result: outcome.playerWon ? 'win' : 'loss' })
     if (soundOn) {
       if (outcome.playerWon) playWin()
       else playLose()
@@ -190,7 +193,7 @@ export default function Croupier() {
       )}
 
       <p className="croupier-footer muted">
-        Vous avez {chips} jeton{chips !== 1 ? 's' : ''}. <Link to="/roulette">← Retour à la Roulette du Destin</Link>
+        Vous avez {chips} jeton{chips !== 1 ? 's' : ''}. <Link to="/roulette">← Retour au Casino du Temps</Link>
       </p>
     </section>
   )
