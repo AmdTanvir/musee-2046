@@ -38,6 +38,12 @@ export default function Legal() {
         stockés uniquement dans le <code>localStorage</code> de votre appareil, jamais envoyés
         à un serveur. Ils ne servent qu'à vous — personne d'autre ne peut les voir.
       </p>
+      <p>
+        Le Mémographe (<code>/#/memographe</code>) est une simulation entièrement locale : aucun
+        capteur réel, aucune donnée envoyée où que ce soit. Le Carnet de l'enquêteur
+        (<code>/#/carnet</code>) suit la même règle : votre progression reste uniquement dans le
+        <code> localStorage</code> de votre appareil.
+      </p>
 
       <h2>Contact</h2>
       <p>[email de l'équipe]</p>
